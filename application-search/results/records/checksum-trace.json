@@ -1,0 +1,35 @@
+{
+  "args": [
+    "1"
+  ],
+  "stdin_sha256": "de13516e72ec46c07d255a32f8c6af39bcd6429ebaa93124bdd0c32114cf4d76",
+  "total": 943766022,
+  "lower": 5787651,
+  "upper": 5787651,
+  "sites": [
+    {
+      "function": "duk_require_tval",
+      "reg": "%ecx",
+      "removed": 1,
+      "counts": {
+        "0x80079e": 5787650
+      }
+    },
+    {
+      "function": "duk_set_top",
+      "reg": "%ecx",
+      "removed": 1,
+      "counts": {
+        "0x803dd7": 1
+      }
+    },
+    {
+      "function": "duk__get_hobject_promote_mask_raw",
+      "reg": "%eax",
+      "removed": 1,
+      "counts": {
+        "0x815f80": 0
+      }
+    }
+  ]
+}

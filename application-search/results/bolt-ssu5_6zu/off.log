@@ -1,0 +1,17 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: 93c2450c8d49f4f76b6851dbe1b48154b2706392
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: enabling lite mode
+BOLT-INFO: pre-processing profile using branch profile reader
+BOLT-INFO: forcing -jump-tables=move as PIC jump table was detected in function duk_hobject_getprop/1(*2)
+BOLT-INFO: 82 out of 798 functions in the binary (10.3%) have non-empty execution profile
+BOLT-INFO: 6 functions with profile could not be optimized
+BOLT-INFO: profile for 1 objects was ignored
+BOLT-INFO: profile quality metrics for the hottest 82 functions (reporting top 5% values): function CFG discontinuity 0.00%; call graph flow conservation gap 0.00%; CFG flow conservation gap 0.00% (weighted) 0.00% (worst); exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+BOLT-INFO: 1518 instructions were shortened
+BOLT-INFO: removed 192 empty blocks
+BOLT-INFO: SCTC: patched 2 tail calls (2 forward) tail calls (0 backward) from a total of 2 while removing 0 double jumps and removing 2 basic blocks totalling 10 bytes of code. CTCs total execution count is 40 and the number of times CTCs are taken is 40
+BOLT-INFO: setting _end to 0x81e974
+BOLT-WARNING: debug info will be stripped from the binary. Use -update-debug-sections to keep it.

@@ -1,0 +1,108 @@
+{
+  "input": "/home/jxli/project01/experiments/zext-study/synthetic-l0cvw1vm/off",
+  "input_sha256": "7d27bed485673651fd6594c9931597174450243e194fd4f8f480c5a34c010393",
+  "profile": "/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/train.fdata",
+  "profile_sha256": "99c9de047f6d2224322bf44a461050eb8116c127fccfb5b8fc4ba548009e8e42",
+  "bolt_sha256": "839d99ebf237f76e7f09341ade726fda36949bf572b3b1d1f50fe2f84b8a449f",
+  "commands": [
+    [
+      "/home/jxli/project01/build-bolt/bin/llvm-bolt",
+      "/home/jxli/project01/experiments/zext-study/synthetic-l0cvw1vm/off",
+      "--instrument",
+      "--instrumentation-file=/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/train.fdata",
+      "-o",
+      "/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/instrumented"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/synthetic-l0cvw1vm/off",
+      "1000"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/instrumented",
+      "1000"
+    ],
+    [
+      "/home/jxli/project01/build-bolt/bin/llvm-bolt",
+      "/home/jxli/project01/experiments/zext-study/synthetic-l0cvw1vm/off",
+      "--relocs",
+      "--no-threads",
+      "--data=/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/train.fdata",
+      "--indirect-call-promotion=none",
+      "--funcs=kernel",
+      "--eliminate-redundant-zext=false",
+      "-o",
+      "/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/off"
+    ],
+    [
+      "/home/jxli/project01/build-bolt/bin/llvm-objdump",
+      "-d",
+      "--disassemble-symbols=kernel",
+      "/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/off"
+    ],
+    [
+      "/home/jxli/project01/build-bolt/bin/llvm-bolt",
+      "/home/jxli/project01/experiments/zext-study/synthetic-l0cvw1vm/off",
+      "--relocs",
+      "--no-threads",
+      "--data=/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/train.fdata",
+      "--indirect-call-promotion=none",
+      "--funcs=kernel",
+      "--eliminate-redundant-zext=true",
+      "-o",
+      "/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/on"
+    ],
+    [
+      "/home/jxli/project01/build-bolt/bin/llvm-objdump",
+      "-d",
+      "--disassemble-symbols=kernel",
+      "/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/on"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/synthetic-l0cvw1vm/off",
+      "1"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/off",
+      "1"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/on",
+      "1"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/synthetic-l0cvw1vm/off",
+      "3"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/off",
+      "3"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/on",
+      "3"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/synthetic-l0cvw1vm/off",
+      "1000"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/off",
+      "1000"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/bolt-9rx71z1g/on",
+      "1000"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/synthetic-l0cvw1vm/off",
+      "1000000000"
+    ]
+  ],
+  "removed_static": 8,
+  "alignment": null,
+  "scope": "actual BOLT off/on; synthetic input",
+  "binary_sha256": {
+    "off": "ac4730d6020c4a37a62f2c287d58d70010c95db52b8e1c1e5403e7a736082170",
+    "on": "738cda8d6f45480a809726a2ca24ec42d3cfce63a63a73ffb0bc8fccd942bd96"
+  }
+}

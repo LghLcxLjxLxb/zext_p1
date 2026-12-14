@@ -1,0 +1,25 @@
+
+../../experiments/zext-study/application-search/iso-jy831qbu/pair/off:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000800780 <duk_require_tval>:
+  800780:	89 f2                	mov    %esi,%edx
+  800782:	48 8b 47 68          	mov    0x68(%rdi),%rax
+  800786:	48 8b 77 70          	mov    0x70(%rdi),%rsi
+  80078a:	48 29 c6             	sub    %rax,%rsi
+  80078d:	48 c1 ee 04          	shr    $0x4,%rsi
+  800791:	89 d1                	mov    %edx,%ecx
+  800793:	c1 f9 1f             	sar    $0x1f,%ecx
+  800796:	21 f1                	and    %esi,%ecx
+  800798:	01 d1                	add    %edx,%ecx
+  80079a:	39 f1                	cmp    %esi,%ecx
+  80079c:	73 0a                	jae    8007a8 <duk_require_tval+0x28>
+  80079e:	89 c9                	mov    %ecx,%ecx
+  8007a0:	48 c1 e1 04          	shl    $0x4,%rcx
+  8007a4:	48 01 c8             	add    %rcx,%rax
+  8007a7:	c3                   	ret
+  8007a8:	50                   	push   %rax
+  8007a9:	be 69 01 00 00       	mov    $0x169,%esi
+  8007ae:	e8 9c 98 c0 ff       	call   40a04f <duk_err_range_index>

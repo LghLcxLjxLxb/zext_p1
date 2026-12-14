@@ -1,0 +1,15 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: 93c2450c8d49f4f76b6851dbe1b48154b2706392
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x1200000, offset 0xe00000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: enabling lite mode
+BOLT-WARNING: split function detected on input : ZSTD_createCDict_advanced2.cold. The support is limited in relocation mode
+BOLT-INFO: forcing -jump-tables=move as PIC jump table was detected in function ZSTD_cParam_getBounds
+BOLT-INFO: 0 out of 818 functions in the binary (0.0%) have non-empty execution profile
+BOLT-INFO: redundant-zext: removed 72 proven 32-bit self moves
+BOLT-INFO: 15884 instructions were shortened
+BOLT-INFO: removed 4668 empty blocks
+BOLT-INFO: SCTC: patched 10 tail calls (10 forward) tail calls (0 backward) from a total of 10 while removing 0 double jumps and removing 10 basic blocks totalling 50 bytes of code. CTCs total execution count is 0 and the number of times CTCs are taken is 0
+BOLT-INFO: patched build-id (flipped first and last bits)
+BOLT-INFO: setting _end to 0x14d9aac

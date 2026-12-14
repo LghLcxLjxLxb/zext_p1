@@ -1,0 +1,20 @@
+{
+  "source": "/home/jxli/project01/experiments/zext-study/bolt-1b4lbx4d/summary.json",
+  "bolt": "/home/jxli/project01/build-zext-clean/bin/llvm-bolt",
+  "tool_hash_matches": true,
+  "output_hashes_match": true,
+  "removed_static": 8,
+  "remaining_instruction_sequence_matches": true,
+  "rounds": 20,
+  "wins": 20,
+  "median_off_over_on": 1.8905502767066622,
+  "paired_time_reduction_percent": 47.105347457778294,
+  "range": [
+    1.6132834027265446,
+    2.3709753338433197
+  ],
+  "order_counts": {
+    "off/on": 10,
+    "on/off": 10
+  }
+}

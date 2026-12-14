@@ -1,0 +1,57 @@
+{
+  "baseline": "93c2450c8d49f4f76b6851dbe1b48154b2706392",
+  "bolt_sha256": "89c143530977a3bcef3eff5b5a020fda2d5e09a2665444c3bea03c18cff1f9c1",
+  "input_sha256": "7d27bed485673651fd6594c9931597174450243e194fd4f8f480c5a34c010393",
+  "profile_sha256": "99c9de047f6d2224322bf44a461050eb8116c127fccfb5b8fc4ba548009e8e42",
+  "output_sha256": {
+    "off": "13732788c29787aebc760f77f335114b7eccc1dbde954ab7644c7266d058a371",
+    "on": "b414c8d4d8754d9b1d13e49c764398443d1ded1534143ff2561926de9a55fbcb"
+  },
+  "cpu": 2,
+  "rounds": [
+    {
+      "round": 1,
+      "order": [
+        "on",
+        "off"
+      ],
+      "on": 0.0013742782175540924,
+      "off": 0.0021084919571876526,
+      "off_over_on": 1.5342540762526937
+    },
+    {
+      "round": 2,
+      "order": [
+        "off",
+        "on"
+      ],
+      "off": 0.002276979386806488,
+      "on": 0.0015180781483650208,
+      "off_over_on": 1.4999092037908643
+    },
+    {
+      "round": 3,
+      "order": [
+        "off",
+        "on"
+      ],
+      "off": 0.002146519720554352,
+      "on": 0.0015163086354732513,
+      "off_over_on": 1.4156219059481956
+    },
+    {
+      "round": 4,
+      "order": [
+        "on",
+        "off"
+      ],
+      "on": 0.0013677999377250671,
+      "off": 0.0020352117717266083,
+      "off_over_on": 1.4879455069369167
+    }
+  ],
+  "repetitions": 1000000,
+  "median_off_over_on": 1.4939273553638905,
+  "wins": 4,
+  "scope": "synthetic high-density assembly workload; measurement runs on Docker host CPU/kernel"
+}

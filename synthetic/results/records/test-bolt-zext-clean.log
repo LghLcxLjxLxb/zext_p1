@@ -1,0 +1,77 @@
+llvm-lit: /home/jxli/project01/llvm-zext-clean/llvm/utils/lit/lit/llvm/config.py:580: note: using clang: /home/jxli/project01/build-zext-clean/bin/clang
+llvm-lit: /home/jxli/project01/llvm-zext-clean/llvm/utils/lit/lit/llvm/config.py:580: note: using ld.lld: /home/jxli/project01/build-zext-clean/bin/ld.lld
+-- Testing: 820 tests, 16 workers --
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80.. 
+FAIL: BOLT :: runtime/setup-race.cpp (819 of 820)
+******************** TEST 'BOLT :: runtime/setup-race.cpp' FAILED ********************
+Exit Code: 1
+
+Command Output (stdout):
+--
+# RUN: at line 6
+/home/jxli/project01/build-zext-clean/bin/clang --driver-mode=g++  --target=x86_64-unknown-linux-gnu -fPIE -fuse-ld=lld -Wl,--unresolved-symbols=ignore-all -Wl,--build-id=none -pie -mllvm -x86-asm-syntax=att -Wl,-q /home/jxli/project01/llvm-zext-clean/bolt/test/runtime/setup-race.cpp -o /home/jxli/project01/build-zext-clean/tools/bolt/test/runtime/Output/setup-race.cpp.tmp.exe -D_GNU_SOURCE -g -ldl -lpthread
+# executed command: /home/jxli/project01/build-zext-clean/bin/clang --driver-mode=g++ --target=x86_64-unknown-linux-gnu -fPIE -fuse-ld=lld -Wl,--unresolved-symbols=ignore-all -Wl,--build-id=none -pie -mllvm -x86-asm-syntax=att -Wl,-q /home/jxli/project01/llvm-zext-clean/bolt/test/runtime/setup-race.cpp -o /home/jxli/project01/build-zext-clean/tools/bolt/test/runtime/Output/setup-race.cpp.tmp.exe -D_GNU_SOURCE -g -ldl -lpthread
+# note: command had no output on stdout or stderr
+# RUN: at line 7
+/home/jxli/project01/build-zext-clean/bin/llvm-bolt --runtime-instrumentation-lib=/home/jxli/project01/build-zext-clean/tools/bolt/bolt_rt-bins/lib/libbolt_rt_instr.a --runtime-hugify-lib=/home/jxli/project01/build-zext-clean/tools/bolt/bolt_rt-bins/lib/libbolt_rt_hugify.a -instrument /home/jxli/project01/build-zext-clean/tools/bolt/test/runtime/Output/setup-race.cpp.tmp.exe -o /home/jxli/project01/build-zext-clean/tools/bolt/test/runtime/Output/setup-race.cpp.tmp.bolt.exe
+# executed command: /home/jxli/project01/build-zext-clean/bin/llvm-bolt --runtime-instrumentation-lib=/home/jxli/project01/build-zext-clean/tools/bolt/bolt_rt-bins/lib/libbolt_rt_instr.a --runtime-hugify-lib=/home/jxli/project01/build-zext-clean/tools/bolt/bolt_rt-bins/lib/libbolt_rt_hugify.a -instrument /home/jxli/project01/build-zext-clean/tools/bolt/test/runtime/Output/setup-race.cpp.tmp.exe -o /home/jxli/project01/build-zext-clean/tools/bolt/test/runtime/Output/setup-race.cpp.tmp.bolt.exe
+# .---command stdout------------
+# | BOLT-INFO: shared object or position-independent executable detected
+# | BOLT-INFO: Target architecture: x86_64
+# | BOLT-INFO: BOLT version: 93c2450c8d49f4f76b6851dbe1b48154b2706392
+# | BOLT-INFO: first alloc address is 0x0
+# | BOLT-INFO: creating new program header table at address 0x200000, offset 0x200000
+# | BOLT-INFO: enabling relocation mode
+# | BOLT-INFO: forcing -jump-tables=move for instrumentation
+# | BOLT-INFO: enabling lite mode
+# | BOLT-INFO: 0 out of 17 functions in the binary (0.0%) have non-empty execution profile
+# | BOLT-INSTRUMENTER: Number of indirect call site descriptors: 4
+# | BOLT-INSTRUMENTER: Number of indirect call target descriptors: 14
+# | BOLT-INSTRUMENTER: Number of function descriptors: 14
+# | BOLT-INSTRUMENTER: Number of branch counters: 11
+# | BOLT-INSTRUMENTER: Number of ST leaf node counters: 24
+# | BOLT-INSTRUMENTER: Number of direct call counters: 1
+# | BOLT-INSTRUMENTER: Total number of counters: 36
+# | BOLT-INSTRUMENTER: Total size of counters: 288 bytes (static alloc memory)
+# | BOLT-INSTRUMENTER: Total size of string table emitted: 449 bytes in file
+# | BOLT-INSTRUMENTER: Total size of descriptors: 2420 bytes in file
+# | BOLT-INSTRUMENTER: Profile will be saved to file /tmp/prof.fdata
+# | BOLT-INFO: UCE removed 3 blocks and 140 bytes of code
+# | BOLT-INFO: padding code to 0x600000 to accommodate hot text
+# | BOLT-INFO: output linked against instrumentation runtime library, lib entry point is 0x607760
+# | BOLT-INFO: clear procedure is 0x603300
+# | BOLT-INFO: setting __bolt_runtime_start to 0x607760
+# | BOLT-INFO: setting __bolt_runtime_fini to 0x6077a0
+# | BOLT-INFO: setting __hot_start to 0x400000
+# | BOLT-INFO: setting __hot_end to 0x4007f8
+# | BOLT-INFO: runtime library finalization was hooked via DT_FINI, set to 0x6077a0
+# | BOLT-INFO: runtime library initialization was hooked via ELF Header Entry Point, set to 0x607760
+# `-----------------------------
+# .---command stderr------------
+# | BOLT-WARNING: debug info will be stripped from the binary. Use -update-debug-sections to keep it.
+# `-----------------------------
+# RUN: at line 8
+/home/jxli/project01/build-zext-clean/tools/bolt/test/runtime/Output/setup-race.cpp.tmp.bolt.exe
+# executed command: /home/jxli/project01/build-zext-clean/tools/bolt/test/runtime/Output/setup-race.cpp.tmp.bolt.exe
+# .---command stderr------------
+# | Error while trying to open profile file for writing: /tmp/prof.fdata
+# | Failed with error number: 0xd
+# `-----------------------------
+# error: command failed with exit status: 1
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80.. 90.. 
+********************
+Failed Tests (1):
+  BOLT :: runtime/setup-race.cpp
+
+
+Testing Time: 3.68s
+
+Total Discovered Tests: 820
+  Unsupported      : 281 (34.27%)
+  Passed           : 537 (65.49%)
+  Expectedly Failed:   1 (0.12%)
+  Failed           :   1 (0.12%)

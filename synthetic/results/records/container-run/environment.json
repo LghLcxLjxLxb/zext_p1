@@ -1,0 +1,16 @@
+{
+  "image": "bolt-zext-candidate:93c2450",
+  "image_id": "sha256:0cd539b92902295ca02b1ab9ab3e03da518dd3f071ceeb51829cfc2cd3676f3a",
+  "archive": "bolt-zext-candidate-image.tar.gz",
+  "archive_sha256": "1a1505f0060374e1a14153d8f53858cc66a3517c733e6649d1108b6df0f93265",
+  "host": "solegpu1",
+  "host_os": "Ubuntu 24.04.2 LTS",
+  "kernel": "6.8.0-78-generic",
+  "cpu": "Intel Xeon Gold 6326 @ 2.90GHz",
+  "logical_cpu_pinned": 2,
+  "container_cpu_set": "2",
+  "rounds": 20,
+  "repetitions": 1000000000,
+  "round_orders_balanced": true,
+  "environment_limit": "The container freezes user-space image and paired inputs; shared host CPU scheduling, frequency, kernel and other tenants remain sources of noise."
+}

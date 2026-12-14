@@ -1,0 +1,9 @@
+llvm-lit: /home/jxli/project01/llvm-zext-clean/llvm/utils/lit/lit/llvm/config.py:580: note: using clang: /home/jxli/project01/build-zext-clean/bin/clang
+llvm-lit: /home/jxli/project01/llvm-zext-clean/llvm/utils/lit/lit/llvm/config.py:580: note: using ld.lld: /home/jxli/project01/build-zext-clean/bin/ld.lld
+-- Testing: 1 tests, 1 workers --
+PASS: BOLT :: X86/redundant-zext.s (1 of 1)
+
+Testing Time: 0.05s
+
+Total Discovered Tests: 1
+  Passed: 1 (100.00%)

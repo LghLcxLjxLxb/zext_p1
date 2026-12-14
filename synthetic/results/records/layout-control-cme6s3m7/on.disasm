@@ -1,0 +1,33 @@
+
+/home/jxli/project01/experiments/zext-study/bolt-1b4lbx4d/on:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000800000 <kernel>:
+  800000: 48 89 f9                     	movq	%rdi, %rcx
+  800003: 31 c0                        	xorl	%eax, %eax
+  800005: 31 d2                        	xorl	%edx, %edx
+  800007: 31 f6                        	xorl	%esi, %esi
+  800009: 31 ff                        	xorl	%edi, %edi
+  80000b: 45 31 c0                     	xorl	%r8d, %r8d
+  80000e: 45 31 c9                     	xorl	%r9d, %r9d
+  800011: 45 31 d2                     	xorl	%r10d, %r10d
+  800014: 45 31 db                     	xorl	%r11d, %r11d
+  800017: 83 c0 01                     	addl	$0x1, %eax
+  80001a: 83 c2 02                     	addl	$0x2, %edx
+  80001d: 83 c6 03                     	addl	$0x3, %esi
+  800020: 83 c7 04                     	addl	$0x4, %edi
+  800023: 41 83 c0 05                  	addl	$0x5, %r8d
+  800027: 41 83 c1 06                  	addl	$0x6, %r9d
+  80002b: 41 83 c2 07                  	addl	$0x7, %r10d
+  80002f: 41 83 c3 08                  	addl	$0x8, %r11d
+  800033: 48 ff c9                     	decq	%rcx
+  800036: 75 df                        	jne	0x800017 <kernel+0x17>
+  800038: 48 01 d0                     	addq	%rdx, %rax
+  80003b: 48 01 f0                     	addq	%rsi, %rax
+  80003e: 48 01 f8                     	addq	%rdi, %rax
+  800041: 4c 01 c0                     	addq	%r8, %rax
+  800044: 4c 01 c8                     	addq	%r9, %rax
+  800047: 4c 01 d0                     	addq	%r10, %rax
+  80004a: 4c 01 d8                     	addq	%r11, %rax
+  80004d: c3                           	retq

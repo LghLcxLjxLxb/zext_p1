@@ -1,0 +1,13 @@
+{
+  "screen-lz4-O3-skdvro0h": 0,
+  "screen-lz4-Os-u_7jphr4": 0,
+  "screen-zstd-Os-_me3ir33": 0,
+  "screen-duktape-O3-q915pkz5": 14,
+  "screen-duktape-Os-k8yfu26j": 3,
+  "screen-duktape-lifecycle-O3-lsb4jxe6": 14,
+  "screen-http-gcc": 0,
+  "screen-bzip2": 0,
+  "screen-rapidjson": 0,
+  "sqlite": 2,
+  "zlib": 0
+}

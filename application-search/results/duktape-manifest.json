@@ -1,0 +1,92 @@
+{
+  "tools_dir": "/home/jxli/project01/build-zext-clean/bin",
+  "bolt": "/home/jxli/project01/build-zext-clean/bin/llvm-bolt",
+  "input": "/home/jxli/project01/experiments/imm32-study/screen-y9f47smf/original",
+  "input_sha256": "023179cd7b3e8403fae18fd8661562d1939559a0d4126939957ec92ed98ecdd3",
+  "profile": "/home/jxli/project01/experiments/imm32-study/screen-y9f47smf/train.fdata",
+  "profile_sha256": "84415700860eb97cc828a96be3c426ba9e48f0e1547d9ef79dc4bbc27962f1e9",
+  "bolt_sha256": "89c143530977a3bcef3eff5b5a020fda2d5e09a2665444c3bea03c18cff1f9c1",
+  "commands": [
+    [
+      "/home/jxli/project01/build-zext-clean/bin/llvm-bolt",
+      "/home/jxli/project01/experiments/imm32-study/screen-y9f47smf/original",
+      "--relocs",
+      "--no-threads",
+      "--data=/home/jxli/project01/experiments/imm32-study/screen-y9f47smf/train.fdata",
+      "--indirect-call-promotion=none",
+      "--eliminate-redundant-zext=false",
+      "-o",
+      "/home/jxli/project01/experiments/zext-study/bolt-ssu5_6zu/off"
+    ],
+    [
+      "/home/jxli/project01/build-zext-clean/bin/llvm-objdump",
+      "-d",
+      "--disassemble-symbols=duk__json_dec_object",
+      "/home/jxli/project01/experiments/zext-study/bolt-ssu5_6zu/off"
+    ],
+    [
+      "/home/jxli/project01/build-zext-clean/bin/llvm-bolt",
+      "/home/jxli/project01/experiments/imm32-study/screen-y9f47smf/original",
+      "--relocs",
+      "--no-threads",
+      "--data=/home/jxli/project01/experiments/imm32-study/screen-y9f47smf/train.fdata",
+      "--indirect-call-promotion=none",
+      "--eliminate-redundant-zext=true",
+      "-o",
+      "/home/jxli/project01/experiments/zext-study/bolt-ssu5_6zu/on"
+    ],
+    [
+      "/home/jxli/project01/build-zext-clean/bin/llvm-objdump",
+      "-d",
+      "--disassemble-symbols=duk__json_dec_object",
+      "/home/jxli/project01/experiments/zext-study/bolt-ssu5_6zu/on"
+    ],
+    [
+      "/home/jxli/project01/experiments/imm32-study/screen-y9f47smf/original",
+      "1"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/bolt-ssu5_6zu/off",
+      "1"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/bolt-ssu5_6zu/on",
+      "1"
+    ],
+    [
+      "/home/jxli/project01/experiments/imm32-study/screen-y9f47smf/original",
+      "3"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/bolt-ssu5_6zu/off",
+      "3"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/bolt-ssu5_6zu/on",
+      "3"
+    ],
+    [
+      "/home/jxli/project01/experiments/imm32-study/screen-y9f47smf/original",
+      "1000"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/bolt-ssu5_6zu/off",
+      "1000"
+    ],
+    [
+      "/home/jxli/project01/experiments/zext-study/bolt-ssu5_6zu/on",
+      "1000"
+    ],
+    [
+      "/home/jxli/project01/experiments/imm32-study/screen-y9f47smf/original",
+      "1000"
+    ]
+  ],
+  "removed_static": 4,
+  "alignment": null,
+  "scope": "actual BOLT off/on; real Duktape implementation with generated JSON component input",
+  "binary_sha256": {
+    "off": "86f838e1b681cd8d8b42ff06bddd4f4ff577cf544521ab7bc2d494661401ef87",
+    "on": "d7b1703ca74578c1543a756f2773a3ccfc850bd08d0047445f85f74bc05e5668"
+  }
+}

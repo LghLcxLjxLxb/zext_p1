@@ -1,0 +1,352 @@
+diff --git a/bolt/lib/Passes/BinaryPasses.cpp b/bolt/lib/Passes/BinaryPasses.cpp
+index ae7d41131..20cbd4b21 100644
+--- a/bolt/lib/Passes/BinaryPasses.cpp
++++ b/bolt/lib/Passes/BinaryPasses.cpp
+@@ -20,6 +20,7 @@
+ #include "bolt/Utils/CommandLineOpts.h"
+ #include "llvm/ADT/STLExtras.h"
+ #include "llvm/ADT/Statistic.h"
++#include "llvm/ADT/StringSwitch.h"
+ #include "llvm/Support/CommandLine.h"
+ #include <atomic>
+ #include <cmath>
+@@ -135,6 +136,12 @@ bool isHotTextMover(const BinaryFunction &Function) {
+   return false;
+ }
+ 
++static cl::opt<bool> EliminateRedundantZExt(
++    "eliminate-redundant-zext",
++    cl::desc("experimentally remove proven redundant x86-64 32-bit self moves; "
++             "requires shorten-instructions"),
++    cl::init(false), cl::cat(BoltOptCategory));
++
+ static cl::opt<bool> MinBranchClusters(
+     "min-branch-clusters",
+     cl::desc("use a modified clustering algorithm geared towards minimizing "
+@@ -1177,6 +1184,132 @@ Error SimplifyConditionalTailCalls::runOnFunctions(BinaryContext &BC) {
+   return Error::success();
+ }
+ 
++// A deliberately narrow must-analysis: an unknown instruction discards every
++// fact. No ABI, profile, or input register value is used as a correctness proof.
++// These exact opcodes have unconditional explicit GPR destinations; shifts and
++// conditional moves are excluded because their writes can be conditional.
++static bool definesZeroUpper32(StringRef Name) {
++  return StringSwitch<bool>(Name)
++      .Cases({"MOV32rr", "MOV32ri", "MOV32rm"}, true)
++      .Cases({"MOVZX32rr8", "MOVZX32rr16", "MOVZX32rm8", "MOVZX32rm16"}, true)
++      .Cases({"LEA32r", "ADD32rr", "ADD32ri", "ADD32ri8"}, true)
++      .Cases({"SUB32rr", "SUB32ri", "SUB32ri8"}, true)
++      .Cases({"AND32rr", "AND32ri", "AND32ri8"}, true)
++      .Cases({"OR32rr", "OR32ri", "OR32ri8"}, true)
++      .Cases({"XOR32rr", "XOR32ri", "XOR32ri8"}, true)
++      .Cases({"INC32r", "DEC32r", "NEG32r", "NOT32r"}, true)
++      .Default(false);
++}
++
++static bool preservesZeroUpper32(StringRef Name) {
++  return StringSwitch<bool>(Name)
++      .Cases({"CMP32rr", "CMP32ri", "CMP32ri8", "CMP32rm"}, true)
++      .Cases({"CMP64rr", "CMP64ri32", "CMP64ri8", "CMP64rm"}, true)
++      .Cases({"TEST32rr", "TEST32ri", "TEST64rr", "TEST64ri32"}, true)
++      .Cases({"JCC_1", "JCC_2", "JCC_4"}, true)
++      .Cases({"JMP_1", "JMP_2", "JMP_4"}, true)
++      .Default(false);
++}
++
++static void transferZeroUpper32(const BinaryContext &BC, const MCInst &Inst,
++                                BitVector &Known) {
++  if (BC.MIB->isCFI(Inst) || BC.MIB->isNoop(Inst))
++    return;
++  const StringRef Name = BC.MII->getName(Inst.getOpcode());
++  if (preservesZeroUpper32(Name))
++    return;
++  if (!definesZeroUpper32(Name) ||
++      BC.MII->get(Inst.getOpcode()).getNumDefs() != 1 ||
++      !Inst.getOperand(0).isReg()) {
++    Known.reset();
++    return;
++  }
++  const MCPhysReg Dest = Inst.getOperand(0).getReg();
++  if (BC.MIB->getRegSize(Dest) != 4) {
++    Known.reset();
++    return;
++  }
++  // The opcode whitelist restricts Dest to an explicit 32-bit GPR.
++  const MCPhysReg Full = BC.MIB->getAliasSized(Dest, 8);
++  if (!Full) {
++    Known.reset();
++    return;
++  }
++  Known.set(Full);
++}
++
++static uint64_t eliminateRedundantZExt(BinaryFunction &Function) {
++  if (!Function.isSimple() || Function.isIgnored() || Function.isMultiEntry())
++    return 0;
++  const BinaryContext &BC = Function.getBinaryContext();
++  const unsigned NumRegs = BC.MRI->getNumRegs();
++  DenseMap<const BinaryBasicBlock *, BitVector> In, Out;
++  unsigned NumInstructions = 0;
++  for (BinaryBasicBlock &BB : Function) {
++    NumInstructions += BB.size();
++    In.try_emplace(&BB, NumRegs, false);
++    Out.try_emplace(&BB, NumRegs, false);
++  }
++  // Keep the experimental pass bounded even on large dispatch interpreters.
++  if (Function.size() > 4096 || NumInstructions > 32768)
++    return 0;
++  bool Changed = true;
++  unsigned Iterations = 0;
++  while (Changed) {
++    if (++Iterations > 100)
++      return 0;
++    Changed = false;
++    for (BinaryBasicBlock &BB : Function) {
++      BitVector State(NumRegs, false);
++      bool First = true;
++      if (!BB.isEntryPoint() && !BB.isLandingPad()) {
++        for (const BinaryBasicBlock *Pred : BB.predecessors()) {
++          auto It = Out.find(Pred);
++          if (It == Out.end()) {
++            State.reset();
++            break;
++          }
++          if (First) {
++            State = It->second;
++            First = false;
++          } else {
++            State &= It->second;
++          }
++        }
++      }
++      In[&BB] = State;
++      for (const MCInst &Inst : BB)
++        transferZeroUpper32(BC, Inst, State);
++      if (Out[&BB] != State) {
++        Out[&BB] = std::move(State);
++        Changed = true;
++      }
++    }
++  }
++  uint64_t Removed = 0;
++  for (BinaryBasicBlock &BB : Function) {
++    BitVector State = In[&BB];
++    for (auto I = BB.begin(); I != BB.end();) {
++      MCInst &Inst = *I;
++      if (BC.MII->getName(Inst.getOpcode()) == "MOV32rr" &&
++          Inst.getOperand(0).isReg() && Inst.getOperand(1).isReg() &&
++          Inst.getOperand(0).getReg() == Inst.getOperand(1).getReg() &&
++          !BC.MIB->getInstLabel(Inst) && !BC.MIB->getSize(Inst)) {
++        const MCPhysReg Reg = Inst.getOperand(0).getReg();
++        if (BC.MIB->getRegSize(Reg) == 4 &&
++            State.test(BC.MIB->getAliasSized(Reg, 8))) {
++          I = BB.eraseInstruction(I);
++          ++Removed;
++          continue;
++        }
++      }
++      transferZeroUpper32(BC, Inst, State);
++      ++I;
++    }
++  }
++  return Removed;
++}
++
+ uint64_t ShortenInstructions::shortenInstructions(BinaryFunction &Function) {
+   uint64_t Count = 0;
+   const BinaryContext &BC = Function.getBinaryContext();
+@@ -1210,14 +1343,22 @@ uint64_t ShortenInstructions::shortenInstructions(BinaryFunction &Function) {
+ 
+ Error ShortenInstructions::runOnFunctions(BinaryContext &BC) {
+   std::atomic<uint64_t> NumShortened{0};
++  std::atomic<uint64_t> NumZExtRemoved{0};
+   if (!BC.isX86())
+     return Error::success();
+ 
+   ParallelUtilities::runOnEachFunction(
+       BC, ParallelUtilities::SchedulingPolicy::SP_INST_LINEAR,
+-      [&](BinaryFunction &BF) { NumShortened += shortenInstructions(BF); },
++      [&](BinaryFunction &BF) {
++        if (opts::EliminateRedundantZExt)
++          NumZExtRemoved += eliminateRedundantZExt(BF);
++        NumShortened += shortenInstructions(BF);
++      },
+       nullptr, "ShortenInstructions");
+ 
++  if (opts::EliminateRedundantZExt)
++    BC.outs() << "BOLT-INFO: redundant-zext: removed " << NumZExtRemoved
++              << " proven 32-bit self moves\n";
+   if (NumShortened)
+     BC.outs() << "BOLT-INFO: " << NumShortened
+               << " instructions were shortened\n";
+diff --git a/bolt/test/X86/redundant-zext.s b/bolt/test/X86/redundant-zext.s
+new file mode 100644
+index 000000000..ef00e44aa
+--- /dev/null
++++ b/bolt/test/X86/redundant-zext.s
+@@ -0,0 +1,164 @@
++# REQUIRES: system-linux
++# RUN: llvm-mc -filetype=obj -triple x86_64-unknown-linux %s -o %t.o
++# RUN: ld.lld %t.o -o %t.exe -q
++# RUN: llvm-bolt %t.exe -o %t.off --relocs --no-threads
++# RUN: llvm-bolt %t.exe -o %t.on --relocs --no-threads --eliminate-redundant-zext
++# RUN: llvm-objdump -d --disassemble-symbols=positive,merge_good,merge_bad,unknown,partial,callee_result,variable_shift %t.off | FileCheck %s --check-prefix=OFF
++# RUN: llvm-objdump -d --disassemble-symbols=positive,merge_good,merge_bad,unknown,partial,callee_result,variable_shift %t.on | FileCheck %s
++# RUN: %t.exe
++# RUN: %t.off
++# RUN: %t.on
++# OFF-LABEL: <positive>:
++# OFF: movl %eax, %eax
++# CHECK-LABEL: <positive>:
++# CHECK: movl $0x1, %eax
++# CHECK-NEXT: cmpl $0x1, %eax
++# CHECK-NEXT: sete %dl
++# CHECK-LABEL: <merge_good>:
++# CHECK-NOT: movl %eax, %eax
++# CHECK: retq
++# CHECK-LABEL: <merge_bad>:
++# CHECK: movl %eax, %eax
++# CHECK-LABEL: <unknown>:
++# CHECK: movl %eax, %eax
++# CHECK-LABEL: <partial>:
++# CHECK: movl %eax, %eax
++# CHECK-LABEL: <callee_result>:
++# CHECK: movl %eax, %eax
++# CHECK-LABEL: <variable_shift>:
++# CHECK: movl %eax, %eax
++.text
++.globl _start
++.type _start,@function
++_start:
++  callq main
++  movl %eax,%edi
++  movl $60,%eax
++  syscall
++.size _start,.-_start
++.globl positive
++.type positive,@function
++positive:
++  movl $1,%eax
++  cmpl $1,%eax
++  movl %eax,%eax
++  sete %dl
++  retq
++.size positive,.-positive
++.globl merge_good
++.type merge_good,@function
++merge_good:
++  testl %edi,%edi
++  je .Lgoodleft
++  movl $1,%eax
++  jmp .Lgoodmerge
++.Lgoodleft:
++  movl $2,%eax
++.Lgoodmerge:
++  movl %eax,%eax
++  retq
++.size merge_good,.-merge_good
++.globl merge_bad
++.type merge_bad,@function
++merge_bad:
++  testl %edi,%edi
++  je .Lbadleft
++  movl $1,%eax
++  jmp .Lbadmerge
++.Lbadleft:
++  movq %rsi,%rax
++.Lbadmerge:
++  movl %eax,%eax
++  retq
++.size merge_bad,.-merge_bad
++.globl unknown
++.type unknown,@function
++unknown:
++  movq %rdi,%rax
++  movl %eax,%eax
++  retq
++.size unknown,.-unknown
++.globl partial
++.type partial,@function
++partial:
++  movq %rdi,%rax
++  movb $2,%al
++  movl %eax,%eax
++  retq
++.size partial,.-partial
++.globl helper
++.type helper,@function
++helper:
++  movabsq $0x1234567800000001,%rax
++  retq
++.size helper,.-helper
++.globl callee_result
++.type callee_result,@function
++callee_result:
++  subq $8,%rsp
++  callq helper
++  addq $8,%rsp
++  movl %eax,%eax
++  retq
++.size callee_result,.-callee_result
++.globl variable_shift
++.type variable_shift,@function
++variable_shift:
++  movq %rdi,%rax
++  movl %esi,%ecx
++  shll %cl,%eax
++  movl %eax,%eax
++  retq
++.size variable_shift,.-variable_shift
++.globl main
++.type main,@function
++main:
++  subq $8,%rsp
++  callq positive
++  cmpl $1,%eax
++  jne .Lfail
++  testb %dl,%dl
++  je .Lfail
++  movl $0,%edi
++  callq merge_good
++  cmpq $2,%rax
++  jne .Lfail
++  movl $1,%edi
++  callq merge_good
++  cmpq $1,%rax
++  jne .Lfail
++  movl $0,%edi
++  movabsq $0x1234567800000001,%rsi
++  callq merge_bad
++  cmpq $1,%rax
++  jne .Lfail
++  movabsq $0x1234567800000001,%rdi
++  callq unknown
++  cmpq $1,%rax
++  jne .Lfail
++  movabsq $0x1234567800000001,%rdi
++  callq partial
++  cmpq $2,%rax
++  jne .Lfail
++  callq callee_result
++  cmpq $1,%rax
++  jne .Lfail
++  movabsq $0x1234567800000001,%rdi
++  xorl %esi,%esi
++  callq variable_shift
++  cmpq $1,%rax
++  jne .Lfail
++  movabsq $0x1234567800000001,%rdi
++  movl $1,%esi
++  callq variable_shift
++  cmpq $2,%rax
++  jne .Lfail
++  xorl %eax,%eax
++  addq $8,%rsp
++  retq
++.Lfail:
++  movl $1,%eax
++  addq $8,%rsp
++  retq
++.size main,.-main
++.section .note.GNU-stack,"",@progbits

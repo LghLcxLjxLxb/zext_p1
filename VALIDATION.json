@@ -1,0 +1,33 @@
+{
+  "package_archive": "zext-project-deliverable.tar.gz; archive SHA-256 is recorded in adjacent zext-project-deliverable.VALIDATION.json",
+  "manifest_entries": 164,
+  "manifest_hashes_passed": true,
+  "image_archive_sha256_passed": true,
+  "docker_image_id": "sha256:0cd539b92902295ca02b1ab9ab3e03da518dd3f071ceeb51829cfc2cd3676f3a",
+  "docker_smoke": "PASS, 4 rounds at 1e6 repetitions; originals/OFF/ON outputs validated",
+  "docker_full_run": "PASS, 20 paired rounds at 1e9 repetitions, CPU 2; median OFF/ON 1.8662487297, 20/20 wins, range 1.14348–2.07081",
+  "container_environment": "Pinned userland image + frozen BOLT/input/profile. Host CPU/kernel/scheduler shared; not isolated from host variability.",
+  "tar_required_files_missing": [],
+  "source_patch_independently_applied_and_built": true,
+  "focused_lit": "PASS",
+  "bolt_suite": "819 selected tests: 537 PASS, 281 UNSUPPORTED, 1 XFAIL, 0 unexpected failures; setup-race independently passed using unique writable profile path after default /tmp collision",
+  "academic_integrity": "AI assistance used in optimization design and implementation. Course explicitly restricts direct adoption of AI-generated optimization plans; disclose and obtain instructor determination. No concealment or guarantee of course acceptance.",
+  "documentation_revision": "Zstd workload and separate code size, dynamic instruction and timing metrics",
+  "application_native_smoke": [
+    "checksum",
+    "iso",
+    "pad"
+  ],
+  "application_rounds_checked": 80,
+  "docker_status": "Historical Docker measurements. Archive hash verified. Daemon unavailable for this revision.",
+  "zstd_historical_rounds_checked": 96,
+  "application_image_checks": {
+    "archive_structure_and_digests": true,
+    "extracted_runtime": [
+      "focus",
+      "all"
+    ],
+    "docker_load_run": "Not run: Docker daemon inaccessible",
+    "perf": "native only"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "source": "experiments/zext-study/bolt-ssu5_6zu/summary.json",
+  "tool_path": "/home/jxli/project01/build-zext-clean/bin/llvm-bolt",
+  "hash_checks_passed": true,
+  "removed_static": 4,
+  "rounds": 20,
+  "wins": 8,
+  "median_off_over_on": 0.9989027044583682,
+  "on_time_change_percent": 0.10985009217958641,
+  "ratio_min": 0.991856338425845,
+  "ratio_max": 1.086260740638437,
+  "order_counts": {
+    "off/on": 10,
+    "on/off": 10
+  },
+  "interpretation": "No demonstrated meaningful speedup; median near flat. This run alone does not establish a small regression or statistical equivalence."
+}

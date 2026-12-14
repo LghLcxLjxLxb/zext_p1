@@ -1,0 +1,729 @@
+
+/home/jxli/project01/experiments/zext-study/bolt-ssu5_6zu/off:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+000000000080ec00 <duk__json_dec_object>:
+  80ec00: 55                           	pushq	%rbp
+  80ec01: 41 57                        	pushq	%r15
+  80ec03: 41 56                        	pushq	%r14
+  80ec05: 41 55                        	pushq	%r13
+  80ec07: 41 54                        	pushq	%r12
+  80ec09: 53                           	pushq	%rbx
+  80ec0a: 48 83 ec 18                  	subq	$0x18, %rsp
+  80ec0e: 48 89 fb                     	movq	%rdi, %rbx
+  80ec11: 4c 8b 3f                     	movq	(%rdi), %r15
+  80ec14: 49 8b 47 70                  	movq	0x70(%r15), %rax
+  80ec18: 48 8d 88 00 04 00 00         	leaq	0x400(%rax), %rcx
+  80ec1f: 49 39 4f 58                  	cmpq	%rcx, 0x58(%r15)
+  80ec23: 0f 82 72 09 00 00            	jb	0x80f59b <duk__json_dec_object+0x99b>
+  80ec29: 8b 43 34                     	movl	0x34(%rbx), %eax
+  80ec2c: 3b 43 38                     	cmpl	0x38(%rbx), %eax
+  80ec2f: 0f 8d 7d 09 00 00            	jge	0x80f5b2 <duk__json_dec_object+0x9b2>
+  80ec35: ff c0                        	incl	%eax
+  80ec37: 89 43 34                     	movl	%eax, 0x34(%rbx)
+  80ec3a: 4c 89 ff                     	movq	%r15, %rdi
+  80ec3d: e8 92 1d ff ff               	callq	0x8009d4 <duk_push_object>
+  80ec42: 45 31 e4                     	xorl	%r12d, %r12d
+  80ec45: 4c 8d 2d b4 ce c6 ff         	leaq	-0x39314c(%rip), %r13   # 0x47bb00 <duk__json_eatwhite_lookup>
+  80ec4c: 49 c7 c6 80 a4 47 00         	movq	$0x47a480, %r14         # imm = 0x47A480
+  80ec53: 48 c7 c5 10 a9 47 00         	movq	$0x47a910, %rbp         # imm = 0x47A910
+  80ec5a: 4c 89 7c 24 08               	movq	%r15, 0x8(%rsp)
+  80ec5f: 48 8b 73 08                  	movq	0x8(%rbx), %rsi
+  80ec63: 0f b6 06                     	movzbl	(%rsi), %eax
+  80ec66: 48 ff c6                     	incq	%rsi
+  80ec69: 42 80 3c 28 00               	cmpb	$0x0, (%rax,%r13)
+  80ec6e: 75 f3                        	jne	0x80ec63 <duk__json_dec_object+0x63>
+  80ec70: 48 89 73 08                  	movq	%rsi, 0x8(%rbx)
+  80ec74: 0f b6 46 ff                  	movzbl	-0x1(%rsi), %eax
+  80ec78: 3c 2c                        	cmpb	$0x2c, %al
+  80ec7a: 0f 94 c1                     	sete	%cl
+  80ec7d: 45 85 e4                     	testl	%r12d, %r12d
+  80ec80: 0f 95 c2                     	setne	%dl
+  80ec83: 20 ca                        	andb	%cl, %dl
+  80ec85: 80 fa 01                     	cmpb	$0x1, %dl
+  80ec88: 75 17                        	jne	0x80eca1 <duk__json_dec_object+0xa1>
+  80ec8a: 0f b6 06                     	movzbl	(%rsi), %eax
+  80ec8d: 48 ff c6                     	incq	%rsi
+  80ec90: 42 80 3c 28 00               	cmpb	$0x0, (%rax,%r13)
+  80ec95: 75 f3                        	jne	0x80ec8a <duk__json_dec_object+0x8a>
+  80ec97: 48 89 73 08                  	movq	%rsi, 0x8(%rbx)
+  80ec9b: 0f b6 46 ff                  	movzbl	-0x1(%rsi), %eax
+  80ec9f: eb 11                        	jmp	0x80ecb2 <duk__json_dec_object+0xb2>
+  80eca1: 3c 7d                        	cmpb	$0x7d, %al
+  80eca3: 0f 84 a4 08 00 00            	je	0x80f54d <duk__json_dec_object+0x94d>
+  80eca9: 45 85 e4                     	testl	%r12d, %r12d
+  80ecac: 0f 85 f8 08 00 00            	jne	0x80f5aa <duk__json_dec_object+0x9aa>
+  80ecb2: 48 ff ce                     	decq	%rsi
+  80ecb5: 3c 22                        	cmpb	$0x22, %al
+  80ecb7: 4c 89 64 24 10               	movq	%r12, 0x10(%rsp)
+  80ecbc: 75 11                        	jne	0x80eccf <duk__json_dec_object+0xcf>
+  80ecbe: 48 89 df                     	movq	%rbx, %rdi
+  80ecc1: e8 86 f9 ff ff               	callq	0x80e64c <duk__json_dec_string>
+  80ecc6: 4c 8b 63 08                  	movq	0x8(%rbx), %r12
+  80ecca: e9 b7 05 00 00               	jmp	0x80f286 <duk__json_dec_object+0x686>
+  80eccf: 83 7b 28 00                  	cmpl	$0x0, 0x28(%rbx)
+  80ecd3: 0f 84 d1 08 00 00            	je	0x80f5aa <duk__json_dec_object+0x9aa>
+  80ecd9: 0f b6 d0                     	movzbl	%al, %edx
+  80ecdc: 84 c0                        	testb	%al, %al
+  80ecde: 0f 88 e8 05 00 00            	js	0x80f2cc <duk__json_dec_object+0x6cc>
+  80ece4: 89 d0                        	movl	%edx, %eax
+  80ece6: 48 8d 0d b3 c9 c6 ff         	leaq	-0x39364d(%rip), %rcx   # 0x47b6a0 <duk_is_idchar_tab>
+  80eced: 80 3c 08 00                  	cmpb	$0x0, (%rax,%rcx)
+  80ecf1: 0f 8e b3 08 00 00            	jle	0x80f5aa <duk__json_dec_object+0x9aa>
+  80ecf7: 4c 8b 3b                     	movq	(%rbx), %r15
+  80ecfa: 48 89 73 08                  	movq	%rsi, 0x8(%rbx)
+  80ecfe: 49 89 f4                     	movq	%rsi, %r12
+  80ed01: eb 16                        	jmp	0x80ed19 <duk__json_dec_object+0x119>
+  80ed03: 89 d0                        	movl	%edx, %eax
+  80ed05: 48 8d 0d 94 c9 c6 ff         	leaq	-0x39366c(%rip), %rcx   # 0x47b6a0 <duk_is_idchar_tab>
+  80ed0c: 80 3c 08 00                  	cmpb	$0x0, (%rax,%rcx)
+  80ed10: 0f 84 1b 05 00 00            	je	0x80f231 <duk__json_dec_object+0x631>
+  80ed16: 49 ff c4                     	incq	%r12
+  80ed19: 41 0f b6 14 24               	movzbl	(%r12), %edx
+  80ed1e: 84 d2                        	testb	%dl, %dl
+  80ed20: 79 e1                        	jns	0x80ed03 <duk__json_dec_object+0x103>
+  80ed22: 45 31 c0                     	xorl	%r8d, %r8d
+  80ed25: 45 31 c9                     	xorl	%r9d, %r9d
+  80ed28: 31 c9                        	xorl	%ecx, %ecx
+  80ed2a: 45 31 d2                     	xorl	%r10d, %r10d
+  80ed2d: 83 f9 03                     	cmpl	$0x3, %ecx
+  80ed30: 7e 2b                        	jle	0x80ed5d <duk__json_dec_object+0x15d>
+  80ed32: 41 89 cb                     	movl	%ecx, %r11d
+  80ed35: 41 8d 43 fc                  	leal	-0x4(%r11), %eax
+  80ed39: 44 89 c7                     	movl	%r8d, %edi
+  80ed3c: 89 c1                        	movl	%eax, %ecx
+  80ed3e: d3 ef                        	shrl	%cl, %edi
+  80ed40: 83 e7 0f                     	andl	$0xf, %edi
+  80ed43: 83 ff 0f                     	cmpl	$0xf, %edi
+  80ed46: 74 2f                        	je	0x80ed77 <duk__json_dec_object+0x177>
+  80ed48: 85 ff                        	testl	%edi, %edi
+  80ed4a: 75 76                        	jne	0x80edc2 <duk__json_dec_object+0x1c2>
+  80ed4c: e9 55 02 00 00               	jmp	0x80efa6 <duk__json_dec_object+0x3a6>
+  80ed51: 44 8d 59 08                  	leal	0x8(%rcx), %r11d
+  80ed55: 83 f9 fc                     	cmpl	$-0x4, %ecx
+  80ed58: 44 89 d9                     	movl	%r11d, %ecx
+  80ed5b: 7d d8                        	jge	0x80ed35 <duk__json_dec_object+0x135>
+  80ed5d: 41 c1 e0 08                  	shll	$0x8, %r8d
+  80ed61: 49 81 f9 5b 04 00 00         	cmpq	$0x45b, %r9             # imm = 0x45B
+  80ed68: 77 e7                        	ja	0x80ed51 <duk__json_dec_object+0x151>
+  80ed6a: 43 0f b6 04 0e               	movzbl	(%r14,%r9), %eax
+  80ed6f: 49 ff c1                     	incq	%r9
+  80ed72: 41 09 c0                     	orl	%eax, %r8d
+  80ed75: eb da                        	jmp	0x80ed51 <duk__json_dec_object+0x151>
+  80ed77: 41 83 fb 0b                  	cmpl	$0xb, %r11d
+  80ed7b: 77 28                        	ja	0x80eda5 <duk__json_dec_object+0x1a5>
+  80ed7d: 41 83 c3 f4                  	addl	$-0xc, %r11d
+  80ed81: 44 89 d8                     	movl	%r11d, %eax
+  80ed84: eb 05                        	jmp	0x80ed8b <duk__json_dec_object+0x18b>
+  80ed86: 83 c0 08                     	addl	$0x8, %eax
+  80ed89: 79 21                        	jns	0x80edac <duk__json_dec_object+0x1ac>
+  80ed8b: 41 c1 e0 08                  	shll	$0x8, %r8d
+  80ed8f: 49 81 f9 5b 04 00 00         	cmpq	$0x45b, %r9             # imm = 0x45B
+  80ed96: 77 ee                        	ja	0x80ed86 <duk__json_dec_object+0x186>
+  80ed98: 43 0f b6 0c 0e               	movzbl	(%r14,%r9), %ecx
+  80ed9d: 49 ff c1                     	incq	%r9
+  80eda0: 41 09 c8                     	orl	%ecx, %r8d
+  80eda3: eb e1                        	jmp	0x80ed86 <duk__json_dec_object+0x186>
+  80eda5: 41 83 c3 f4                  	addl	$-0xc, %r11d
+  80eda9: 44 89 d8                     	movl	%r11d, %eax
+  80edac: 44 89 c7                     	movl	%r8d, %edi
+  80edaf: 89 c1                        	movl	%eax, %ecx
+  80edb1: d3 ef                        	shrl	%cl, %edi
+  80edb3: 40 0f b6 ff                  	movzbl	%dil, %edi
+  80edb7: 81 ff fd 00 00 00            	cmpl	$0xfd, %edi
+  80edbd: 77 65                        	ja	0x80ee24 <duk__json_dec_object+0x224>
+  80edbf: 83 c7 0f                     	addl	$0xf, %edi
+  80edc2: 83 f8 03                     	cmpl	$0x3, %eax
+  80edc5: 77 1b                        	ja	0x80ede2 <duk__json_dec_object+0x1e2>
+  80edc7: 41 c1 e0 08                  	shll	$0x8, %r8d
+  80edcb: 49 81 f9 5b 04 00 00         	cmpq	$0x45b, %r9             # imm = 0x45B
+  80edd2: 77 0b                        	ja	0x80eddf <duk__json_dec_object+0x1df>
+  80edd4: 43 0f b6 0c 0e               	movzbl	(%r14,%r9), %ecx
+  80edd9: 49 ff c1                     	incq	%r9
+  80eddc: 41 09 c8                     	orl	%ecx, %r8d
+  80eddf: 83 c8 08                     	orl	$0x8, %eax
+  80ede2: 8d 48 fc                     	leal	-0x4(%rax), %ecx
+  80ede5: 45 89 c3                     	movl	%r8d, %r11d
+  80ede8: 41 d3 eb                     	shrl	%cl, %r11d
+  80edeb: 41 83 e3 0f                  	andl	$0xf, %r11d
+  80edef: 41 83 fb 0f                  	cmpl	$0xf, %r11d
+  80edf3: 0f 85 6a 01 00 00            	jne	0x80ef63 <duk__json_dec_object+0x363>
+  80edf9: 83 f8 0b                     	cmpl	$0xb, %eax
+  80edfc: 77 7e                        	ja	0x80ee7c <duk__json_dec_object+0x27c>
+  80edfe: 83 c0 f4                     	addl	$-0xc, %eax
+  80ee01: 89 c1                        	movl	%eax, %ecx
+  80ee03: eb 05                        	jmp	0x80ee0a <duk__json_dec_object+0x20a>
+  80ee05: 83 c1 08                     	addl	$0x8, %ecx
+  80ee08: 79 77                        	jns	0x80ee81 <duk__json_dec_object+0x281>
+  80ee0a: 41 c1 e0 08                  	shll	$0x8, %r8d
+  80ee0e: 49 81 f9 5b 04 00 00         	cmpq	$0x45b, %r9             # imm = 0x45B
+  80ee15: 77 ee                        	ja	0x80ee05 <duk__json_dec_object+0x205>
+  80ee17: 43 0f b6 04 0e               	movzbl	(%r14,%r9), %eax
+  80ee1c: 49 ff c1                     	incq	%r9
+  80ee1f: 41 09 c0                     	orl	%eax, %r8d
+  80ee22: eb e1                        	jmp	0x80ee05 <duk__json_dec_object+0x205>
+  80ee24: 81 ff fe 00 00 00            	cmpl	$0xfe, %edi
+  80ee2a: 0f 85 c2 00 00 00            	jne	0x80eef2 <duk__json_dec_object+0x2f2>
+  80ee30: 83 f8 0b                     	cmpl	$0xb, %eax
+  80ee33: 76 2d                        	jbe	0x80ee62 <duk__json_dec_object+0x262>
+  80ee35: 89 c1                        	movl	%eax, %ecx
+  80ee37: 83 c1 f4                     	addl	$-0xc, %ecx
+  80ee3a: 44 89 c7                     	movl	%r8d, %edi
+  80ee3d: d3 ef                        	shrl	%cl, %edi
+  80ee3f: 81 e7 ff 0f 00 00            	andl	$0xfff, %edi            # imm = 0xFFF
+  80ee45: 81 c7 0d 01 00 00            	addl	$0x10d, %edi            # imm = 0x10D
+  80ee4b: 89 c8                        	movl	%ecx, %eax
+  80ee4d: 83 f8 03                     	cmpl	$0x3, %eax
+  80ee50: 0f 86 71 ff ff ff            	jbe	0x80edc7 <duk__json_dec_object+0x1c7>
+  80ee56: eb 8a                        	jmp	0x80ede2 <duk__json_dec_object+0x1e2>
+  80ee58: 8d 48 08                     	leal	0x8(%rax), %ecx
+  80ee5b: 83 f8 04                     	cmpl	$0x4, %eax
+  80ee5e: 89 c8                        	movl	%ecx, %eax
+  80ee60: 7d d5                        	jge	0x80ee37 <duk__json_dec_object+0x237>
+  80ee62: 41 c1 e0 08                  	shll	$0x8, %r8d
+  80ee66: 49 81 f9 5b 04 00 00         	cmpq	$0x45b, %r9             # imm = 0x45B
+  80ee6d: 77 e9                        	ja	0x80ee58 <duk__json_dec_object+0x258>
+  80ee6f: 43 0f b6 0c 0e               	movzbl	(%r14,%r9), %ecx
+  80ee74: 49 ff c1                     	incq	%r9
+  80ee77: 41 09 c8                     	orl	%ecx, %r8d
+  80ee7a: eb dc                        	jmp	0x80ee58 <duk__json_dec_object+0x258>
+  80ee7c: 83 c0 f4                     	addl	$-0xc, %eax
+  80ee7f: 89 c1                        	movl	%eax, %ecx
+  80ee81: 44 89 c0                     	movl	%r8d, %eax
+  80ee84: d3 e8                        	shrl	%cl, %eax
+  80ee86: 44 0f b6 d8                  	movzbl	%al, %r11d
+  80ee8a: 41 81 fb fd 00 00 00         	cmpl	$0xfd, %r11d
+  80ee91: 77 09                        	ja	0x80ee9c <duk__json_dec_object+0x29c>
+  80ee93: 41 83 c3 0f                  	addl	$0xf, %r11d
+  80ee97: e9 c7 00 00 00               	jmp	0x80ef63 <duk__json_dec_object+0x363>
+  80ee9c: 41 81 fb fe 00 00 00         	cmpl	$0xfe, %r11d
+  80eea3: 0f 85 98 00 00 00            	jne	0x80ef41 <duk__json_dec_object+0x341>
+  80eea9: 83 f9 0b                     	cmpl	$0xb, %ecx
+  80eeac: 76 2a                        	jbe	0x80eed8 <duk__json_dec_object+0x2d8>
+  80eeae: 89 c8                        	movl	%ecx, %eax
+  80eeb0: 83 c0 f4                     	addl	$-0xc, %eax
+  80eeb3: 45 89 c3                     	movl	%r8d, %r11d
+  80eeb6: 89 c1                        	movl	%eax, %ecx
+  80eeb8: 41 d3 eb                     	shrl	%cl, %r11d
+  80eebb: 41 81 e3 ff 0f 00 00         	andl	$0xfff, %r11d           # imm = 0xFFF
+  80eec2: 41 81 c3 0d 01 00 00         	addl	$0x10d, %r11d           # imm = 0x10D
+  80eec9: e9 93 00 00 00               	jmp	0x80ef61 <duk__json_dec_object+0x361>
+  80eece: 8d 41 08                     	leal	0x8(%rcx), %eax
+  80eed1: 83 f9 04                     	cmpl	$0x4, %ecx
+  80eed4: 89 c1                        	movl	%eax, %ecx
+  80eed6: 7d d8                        	jge	0x80eeb0 <duk__json_dec_object+0x2b0>
+  80eed8: 41 c1 e0 08                  	shll	$0x8, %r8d
+  80eedc: 49 81 f9 5b 04 00 00         	cmpq	$0x45b, %r9             # imm = 0x45B
+  80eee3: 77 e9                        	ja	0x80eece <duk__json_dec_object+0x2ce>
+  80eee5: 43 0f b6 04 0e               	movzbl	(%r14,%r9), %eax
+  80eeea: 49 ff c1                     	incq	%r9
+  80eeed: 41 09 c0                     	orl	%eax, %r8d
+  80eef0: eb dc                        	jmp	0x80eece <duk__json_dec_object+0x2ce>
+  80eef2: 83 f8 17                     	cmpl	$0x17, %eax
+  80eef5: 76 30                        	jbe	0x80ef27 <duk__json_dec_object+0x327>
+  80eef7: 89 c1                        	movl	%eax, %ecx
+  80eef9: 83 c1 e8                     	addl	$-0x18, %ecx
+  80eefc: 44 89 c7                     	movl	%r8d, %edi
+  80eeff: d3 ef                        	shrl	%cl, %edi
+  80ef01: 81 e7 ff ff ff 00            	andl	$0xffffff, %edi         # imm = 0xFFFFFF
+  80ef07: 81 c7 0d 11 00 00            	addl	$0x110d, %edi           # imm = 0x110D
+  80ef0d: 89 c8                        	movl	%ecx, %eax
+  80ef0f: 83 f8 03                     	cmpl	$0x3, %eax
+  80ef12: 0f 86 af fe ff ff            	jbe	0x80edc7 <duk__json_dec_object+0x1c7>
+  80ef18: e9 c5 fe ff ff               	jmp	0x80ede2 <duk__json_dec_object+0x1e2>
+  80ef1d: 8d 48 08                     	leal	0x8(%rax), %ecx
+  80ef20: 83 f8 10                     	cmpl	$0x10, %eax
+  80ef23: 89 c8                        	movl	%ecx, %eax
+  80ef25: 7d d2                        	jge	0x80eef9 <duk__json_dec_object+0x2f9>
+  80ef27: 41 c1 e0 08                  	shll	$0x8, %r8d
+  80ef2b: 49 81 f9 5b 04 00 00         	cmpq	$0x45b, %r9             # imm = 0x45B
+  80ef32: 77 e9                        	ja	0x80ef1d <duk__json_dec_object+0x31d>
+  80ef34: 43 0f b6 0c 0e               	movzbl	(%r14,%r9), %ecx
+  80ef39: 49 ff c1                     	incq	%r9
+  80ef3c: 41 09 c8                     	orl	%ecx, %r8d
+  80ef3f: eb dc                        	jmp	0x80ef1d <duk__json_dec_object+0x31d>
+  80ef41: 83 f9 17                     	cmpl	$0x17, %ecx
+  80ef44: 76 46                        	jbe	0x80ef8c <duk__json_dec_object+0x38c>
+  80ef46: 89 c8                        	movl	%ecx, %eax
+  80ef48: 83 c0 e8                     	addl	$-0x18, %eax
+  80ef4b: 45 89 c3                     	movl	%r8d, %r11d
+  80ef4e: 89 c1                        	movl	%eax, %ecx
+  80ef50: 41 d3 eb                     	shrl	%cl, %r11d
+  80ef53: 41 81 e3 ff ff ff 00         	andl	$0xffffff, %r11d        # imm = 0xFFFFFF
+  80ef5a: 41 81 c3 0d 11 00 00         	addl	$0x110d, %r11d          # imm = 0x110D
+  80ef61: 89 c1                        	movl	%eax, %ecx
+  80ef63: 44 01 d7                     	addl	%r10d, %edi
+  80ef66: 45 89 da                     	movl	%r11d, %r10d
+  80ef69: 41 01 fa                     	addl	%edi, %r10d
+  80ef6c: 39 d7                        	cmpl	%edx, %edi
+  80ef6e: 0f 8f b9 fd ff ff            	jg	0x80ed2d <duk__json_dec_object+0x12d>
+  80ef74: 41 39 d2                     	cmpl	%edx, %r10d
+  80ef77: 0f 8c b0 fd ff ff            	jl	0x80ed2d <duk__json_dec_object+0x12d>
+  80ef7d: e9 94 fd ff ff               	jmp	0x80ed16 <duk__json_dec_object+0x116>
+  80ef82: 8d 41 08                     	leal	0x8(%rcx), %eax
+  80ef85: 83 f9 10                     	cmpl	$0x10, %ecx
+  80ef88: 89 c1                        	movl	%eax, %ecx
+  80ef8a: 7d bc                        	jge	0x80ef48 <duk__json_dec_object+0x348>
+  80ef8c: 41 c1 e0 08                  	shll	$0x8, %r8d
+  80ef90: 49 81 f9 5b 04 00 00         	cmpq	$0x45b, %r9             # imm = 0x45B
+  80ef97: 77 e9                        	ja	0x80ef82 <duk__json_dec_object+0x382>
+  80ef99: 43 0f b6 04 0e               	movzbl	(%r14,%r9), %eax
+  80ef9e: 49 ff c1                     	incq	%r9
+  80efa1: 41 09 c0                     	orl	%eax, %r8d
+  80efa4: eb dc                        	jmp	0x80ef82 <duk__json_dec_object+0x382>
+  80efa6: 45 31 c0                     	xorl	%r8d, %r8d
+  80efa9: 89 f9                        	movl	%edi, %ecx
+  80efab: 41 89 f9                     	movl	%edi, %r9d
+  80efae: 83 f9 03                     	cmpl	$0x3, %ecx
+  80efb1: 7e 2f                        	jle	0x80efe2 <duk__json_dec_object+0x3e2>
+  80efb3: 41 89 cb                     	movl	%ecx, %r11d
+  80efb6: 41 8d 43 fc                  	leal	-0x4(%r11), %eax
+  80efba: 41 89 fa                     	movl	%edi, %r10d
+  80efbd: 89 c1                        	movl	%eax, %ecx
+  80efbf: 41 d3 ea                     	shrl	%cl, %r10d
+  80efc2: 41 83 e2 0f                  	andl	$0xf, %r10d
+  80efc6: 41 83 fa 0f                  	cmpl	$0xf, %r10d
+  80efca: 74 2f                        	je	0x80effb <duk__json_dec_object+0x3fb>
+  80efcc: 45 85 d2                     	testl	%r10d, %r10d
+  80efcf: 75 77                        	jne	0x80f048 <duk__json_dec_object+0x448>
+  80efd1: e9 5b 02 00 00               	jmp	0x80f231 <duk__json_dec_object+0x631>
+  80efd6: 44 8d 59 08                  	leal	0x8(%rcx), %r11d
+  80efda: 83 f9 fc                     	cmpl	$-0x4, %ecx
+  80efdd: 44 89 d9                     	movl	%r11d, %ecx
+  80efe0: 7d d4                        	jge	0x80efb6 <duk__json_dec_object+0x3b6>
+  80efe2: c1 e7 08                     	shll	$0x8, %edi
+  80efe5: 49 81 f8 3f 02 00 00         	cmpq	$0x23f, %r8             # imm = 0x23F
+  80efec: 77 e8                        	ja	0x80efd6 <duk__json_dec_object+0x3d6>
+  80efee: 42 0f b6 44 05 00            	movzbl	(%rbp,%r8), %eax
+  80eff4: 49 ff c0                     	incq	%r8
+  80eff7: 09 c7                        	orl	%eax, %edi
+  80eff9: eb db                        	jmp	0x80efd6 <duk__json_dec_object+0x3d6>
+  80effb: 41 83 fb 0b                  	cmpl	$0xb, %r11d
+  80efff: 77 27                        	ja	0x80f028 <duk__json_dec_object+0x428>
+  80f001: 41 83 c3 f4                  	addl	$-0xc, %r11d
+  80f005: 44 89 d8                     	movl	%r11d, %eax
+  80f008: eb 05                        	jmp	0x80f00f <duk__json_dec_object+0x40f>
+  80f00a: 83 c0 08                     	addl	$0x8, %eax
+  80f00d: 79 20                        	jns	0x80f02f <duk__json_dec_object+0x42f>
+  80f00f: c1 e7 08                     	shll	$0x8, %edi
+  80f012: 49 81 f8 3f 02 00 00         	cmpq	$0x23f, %r8             # imm = 0x23F
+  80f019: 77 ef                        	ja	0x80f00a <duk__json_dec_object+0x40a>
+  80f01b: 42 0f b6 4c 05 00            	movzbl	(%rbp,%r8), %ecx
+  80f021: 49 ff c0                     	incq	%r8
+  80f024: 09 cf                        	orl	%ecx, %edi
+  80f026: eb e2                        	jmp	0x80f00a <duk__json_dec_object+0x40a>
+  80f028: 41 83 c3 f4                  	addl	$-0xc, %r11d
+  80f02c: 44 89 d8                     	movl	%r11d, %eax
+  80f02f: 41 89 fa                     	movl	%edi, %r10d
+  80f032: 89 c1                        	movl	%eax, %ecx
+  80f034: 41 d3 ea                     	shrl	%cl, %r10d
+  80f037: 45 0f b6 d2                  	movzbl	%r10b, %r10d
+  80f03b: 41 81 fa fd 00 00 00         	cmpl	$0xfd, %r10d
+  80f042: 77 68                        	ja	0x80f0ac <duk__json_dec_object+0x4ac>
+  80f044: 41 83 c2 0f                  	addl	$0xf, %r10d
+  80f048: 83 f8 03                     	cmpl	$0x3, %eax
+  80f04b: 77 1a                        	ja	0x80f067 <duk__json_dec_object+0x467>
+  80f04d: c1 e7 08                     	shll	$0x8, %edi
+  80f050: 49 81 f8 3f 02 00 00         	cmpq	$0x23f, %r8             # imm = 0x23F
+  80f057: 77 0b                        	ja	0x80f064 <duk__json_dec_object+0x464>
+  80f059: 42 0f b6 4c 05 00            	movzbl	(%rbp,%r8), %ecx
+  80f05f: 49 ff c0                     	incq	%r8
+  80f062: 09 cf                        	orl	%ecx, %edi
+  80f064: 83 c8 08                     	orl	$0x8, %eax
+  80f067: 8d 48 fc                     	leal	-0x4(%rax), %ecx
+  80f06a: 41 89 fb                     	movl	%edi, %r11d
+  80f06d: 41 d3 eb                     	shrl	%cl, %r11d
+  80f070: 41 83 e3 0f                  	andl	$0xf, %r11d
+  80f074: 41 83 fb 0f                  	cmpl	$0xf, %r11d
+  80f078: 0f 85 70 01 00 00            	jne	0x80f1ee <duk__json_dec_object+0x5ee>
+  80f07e: 83 f8 0b                     	cmpl	$0xb, %eax
+  80f081: 0f 87 80 00 00 00            	ja	0x80f107 <duk__json_dec_object+0x507>
+  80f087: 83 c0 f4                     	addl	$-0xc, %eax
+  80f08a: 89 c1                        	movl	%eax, %ecx
+  80f08c: eb 05                        	jmp	0x80f093 <duk__json_dec_object+0x493>
+  80f08e: 83 c1 08                     	addl	$0x8, %ecx
+  80f091: 79 79                        	jns	0x80f10c <duk__json_dec_object+0x50c>
+  80f093: c1 e7 08                     	shll	$0x8, %edi
+  80f096: 49 81 f8 3f 02 00 00         	cmpq	$0x23f, %r8             # imm = 0x23F
+  80f09d: 77 ef                        	ja	0x80f08e <duk__json_dec_object+0x48e>
+  80f09f: 42 0f b6 44 05 00            	movzbl	(%rbp,%r8), %eax
+  80f0a5: 49 ff c0                     	incq	%r8
+  80f0a8: 09 c7                        	orl	%eax, %edi
+  80f0aa: eb e2                        	jmp	0x80f08e <duk__json_dec_object+0x48e>
+  80f0ac: 41 81 fa fe 00 00 00         	cmpl	$0xfe, %r10d
+  80f0b3: 0f 85 c2 00 00 00            	jne	0x80f17b <duk__json_dec_object+0x57b>
+  80f0b9: 83 f8 0b                     	cmpl	$0xb, %eax
+  80f0bc: 76 30                        	jbe	0x80f0ee <duk__json_dec_object+0x4ee>
+  80f0be: 89 c1                        	movl	%eax, %ecx
+  80f0c0: 83 c1 f4                     	addl	$-0xc, %ecx
+  80f0c3: 41 89 fa                     	movl	%edi, %r10d
+  80f0c6: 41 d3 ea                     	shrl	%cl, %r10d
+  80f0c9: 41 81 e2 ff 0f 00 00         	andl	$0xfff, %r10d           # imm = 0xFFF
+  80f0d0: 41 81 c2 0d 01 00 00         	addl	$0x10d, %r10d           # imm = 0x10D
+  80f0d7: 89 c8                        	movl	%ecx, %eax
+  80f0d9: 83 f8 03                     	cmpl	$0x3, %eax
+  80f0dc: 0f 86 6b ff ff ff            	jbe	0x80f04d <duk__json_dec_object+0x44d>
+  80f0e2: eb 83                        	jmp	0x80f067 <duk__json_dec_object+0x467>
+  80f0e4: 8d 48 08                     	leal	0x8(%rax), %ecx
+  80f0e7: 83 f8 04                     	cmpl	$0x4, %eax
+  80f0ea: 89 c8                        	movl	%ecx, %eax
+  80f0ec: 7d d2                        	jge	0x80f0c0 <duk__json_dec_object+0x4c0>
+  80f0ee: c1 e7 08                     	shll	$0x8, %edi
+  80f0f1: 49 81 f8 3f 02 00 00         	cmpq	$0x23f, %r8             # imm = 0x23F
+  80f0f8: 77 ea                        	ja	0x80f0e4 <duk__json_dec_object+0x4e4>
+  80f0fa: 42 0f b6 4c 05 00            	movzbl	(%rbp,%r8), %ecx
+  80f100: 49 ff c0                     	incq	%r8
+  80f103: 09 cf                        	orl	%ecx, %edi
+  80f105: eb dd                        	jmp	0x80f0e4 <duk__json_dec_object+0x4e4>
+  80f107: 83 c0 f4                     	addl	$-0xc, %eax
+  80f10a: 89 c1                        	movl	%eax, %ecx
+  80f10c: 89 f8                        	movl	%edi, %eax
+  80f10e: d3 e8                        	shrl	%cl, %eax
+  80f110: 44 0f b6 d8                  	movzbl	%al, %r11d
+  80f114: 41 81 fb fd 00 00 00         	cmpl	$0xfd, %r11d
+  80f11b: 77 09                        	ja	0x80f126 <duk__json_dec_object+0x526>
+  80f11d: 41 83 c3 0f                  	addl	$0xf, %r11d
+  80f121: e9 c8 00 00 00               	jmp	0x80f1ee <duk__json_dec_object+0x5ee>
+  80f126: 41 81 fb fe 00 00 00         	cmpl	$0xfe, %r11d
+  80f12d: 0f 85 99 00 00 00            	jne	0x80f1cc <duk__json_dec_object+0x5cc>
+  80f133: 83 f9 0b                     	cmpl	$0xb, %ecx
+  80f136: 76 2a                        	jbe	0x80f162 <duk__json_dec_object+0x562>
+  80f138: 89 c8                        	movl	%ecx, %eax
+  80f13a: 83 c0 f4                     	addl	$-0xc, %eax
+  80f13d: 41 89 fb                     	movl	%edi, %r11d
+  80f140: 89 c1                        	movl	%eax, %ecx
+  80f142: 41 d3 eb                     	shrl	%cl, %r11d
+  80f145: 41 81 e3 ff 0f 00 00         	andl	$0xfff, %r11d           # imm = 0xFFF
+  80f14c: 41 81 c3 0d 01 00 00         	addl	$0x10d, %r11d           # imm = 0x10D
+  80f153: e9 94 00 00 00               	jmp	0x80f1ec <duk__json_dec_object+0x5ec>
+  80f158: 8d 41 08                     	leal	0x8(%rcx), %eax
+  80f15b: 83 f9 04                     	cmpl	$0x4, %ecx
+  80f15e: 89 c1                        	movl	%eax, %ecx
+  80f160: 7d d8                        	jge	0x80f13a <duk__json_dec_object+0x53a>
+  80f162: c1 e7 08                     	shll	$0x8, %edi
+  80f165: 49 81 f8 3f 02 00 00         	cmpq	$0x23f, %r8             # imm = 0x23F
+  80f16c: 77 ea                        	ja	0x80f158 <duk__json_dec_object+0x558>
+  80f16e: 42 0f b6 44 05 00            	movzbl	(%rbp,%r8), %eax
+  80f174: 49 ff c0                     	incq	%r8
+  80f177: 09 c7                        	orl	%eax, %edi
+  80f179: eb dd                        	jmp	0x80f158 <duk__json_dec_object+0x558>
+  80f17b: 83 f8 17                     	cmpl	$0x17, %eax
+  80f17e: 76 33                        	jbe	0x80f1b3 <duk__json_dec_object+0x5b3>
+  80f180: 89 c1                        	movl	%eax, %ecx
+  80f182: 83 c1 e8                     	addl	$-0x18, %ecx
+  80f185: 41 89 fa                     	movl	%edi, %r10d
+  80f188: 41 d3 ea                     	shrl	%cl, %r10d
+  80f18b: 41 81 e2 ff ff ff 00         	andl	$0xffffff, %r10d        # imm = 0xFFFFFF
+  80f192: 41 81 c2 0d 11 00 00         	addl	$0x110d, %r10d          # imm = 0x110D
+  80f199: 89 c8                        	movl	%ecx, %eax
+  80f19b: 83 f8 03                     	cmpl	$0x3, %eax
+  80f19e: 0f 86 a9 fe ff ff            	jbe	0x80f04d <duk__json_dec_object+0x44d>
+  80f1a4: e9 be fe ff ff               	jmp	0x80f067 <duk__json_dec_object+0x467>
+  80f1a9: 8d 48 08                     	leal	0x8(%rax), %ecx
+  80f1ac: 83 f8 10                     	cmpl	$0x10, %eax
+  80f1af: 89 c8                        	movl	%ecx, %eax
+  80f1b1: 7d cf                        	jge	0x80f182 <duk__json_dec_object+0x582>
+  80f1b3: c1 e7 08                     	shll	$0x8, %edi
+  80f1b6: 49 81 f8 3f 02 00 00         	cmpq	$0x23f, %r8             # imm = 0x23F
+  80f1bd: 77 ea                        	ja	0x80f1a9 <duk__json_dec_object+0x5a9>
+  80f1bf: 42 0f b6 4c 05 00            	movzbl	(%rbp,%r8), %ecx
+  80f1c5: 49 ff c0                     	incq	%r8
+  80f1c8: 09 cf                        	orl	%ecx, %edi
+  80f1ca: eb dd                        	jmp	0x80f1a9 <duk__json_dec_object+0x5a9>
+  80f1cc: 83 f9 17                     	cmpl	$0x17, %ecx
+  80f1cf: 76 47                        	jbe	0x80f218 <duk__json_dec_object+0x618>
+  80f1d1: 89 c8                        	movl	%ecx, %eax
+  80f1d3: 83 c0 e8                     	addl	$-0x18, %eax
+  80f1d6: 41 89 fb                     	movl	%edi, %r11d
+  80f1d9: 89 c1                        	movl	%eax, %ecx
+  80f1db: 41 d3 eb                     	shrl	%cl, %r11d
+  80f1de: 41 81 e3 ff ff ff 00         	andl	$0xffffff, %r11d        # imm = 0xFFFFFF
+  80f1e5: 41 81 c3 0d 11 00 00         	addl	$0x110d, %r11d          # imm = 0x110D
+  80f1ec: 89 c1                        	movl	%eax, %ecx
+  80f1ee: 45 01 ca                     	addl	%r9d, %r10d
+  80f1f1: 45 89 d9                     	movl	%r11d, %r9d
+  80f1f4: 45 01 d1                     	addl	%r10d, %r9d
+  80f1f7: 41 39 d2                     	cmpl	%edx, %r10d
+  80f1fa: 0f 8f ae fd ff ff            	jg	0x80efae <duk__json_dec_object+0x3ae>
+  80f200: 41 39 d1                     	cmpl	%edx, %r9d
+  80f203: 0f 8c a5 fd ff ff            	jl	0x80efae <duk__json_dec_object+0x3ae>
+  80f209: e9 08 fb ff ff               	jmp	0x80ed16 <duk__json_dec_object+0x116>
+  80f20e: 8d 41 08                     	leal	0x8(%rcx), %eax
+  80f211: 83 f9 10                     	cmpl	$0x10, %ecx
+  80f214: 89 c1                        	movl	%eax, %ecx
+  80f216: 7d bb                        	jge	0x80f1d3 <duk__json_dec_object+0x5d3>
+  80f218: c1 e7 08                     	shll	$0x8, %edi
+  80f21b: 49 81 f8 3f 02 00 00         	cmpq	$0x23f, %r8             # imm = 0x23F
+  80f222: 77 ea                        	ja	0x80f20e <duk__json_dec_object+0x60e>
+  80f224: 42 0f b6 44 05 00            	movzbl	(%rbp,%r8), %eax
+  80f22a: 49 ff c0                     	incq	%r8
+  80f22d: 09 c7                        	orl	%eax, %edi
+  80f22f: eb dd                        	jmp	0x80f20e <duk__json_dec_object+0x60e>
+  80f231: 49 8b 47 70                  	movq	0x70(%r15), %rax
+  80f235: 49 3b 47 58                  	cmpq	0x58(%r15), %rax
+  80f239: 0f 83 3b 03 00 00            	jae	0x80f57a <duk__json_dec_object+0x97a>
+  80f23f: 4c 89 e2                     	movq	%r12, %rdx
+  80f242: 48 29 f2                     	subq	%rsi, %rdx
+  80f245: 48 89 d0                     	movq	%rdx, %rax
+  80f248: 48 c1 e8 1f                  	shrq	$0x1f, %rax
+  80f24c: 0f 85 0d 03 00 00            	jne	0x80f55f <duk__json_dec_object+0x95f>
+  80f252: 49 8b 7f 40                  	movq	0x40(%r15), %rdi
+  80f256: e8 83 bc ff ff               	callq	0x80aede <duk_heap_strtable_intern>
+  80f25b: 48 85 c0                     	testq	%rax, %rax
+  80f25e: 0f 84 23 03 00 00            	je	0x80f587 <duk__json_dec_object+0x987>
+  80f264: 49 8b 4f 70                  	movq	0x70(%r15), %rcx
+  80f268: 48 8d 51 10                  	leaq	0x10(%rcx), %rdx
+  80f26c: 49 89 57 70                  	movq	%rdx, 0x70(%r15)
+  80f270: c7 01 08 00 00 00            	movl	$0x8, (%rcx)
+  80f276: 48 89 41 08                  	movq	%rax, 0x8(%rcx)
+  80f27a: ff 40 04                     	incl	0x4(%rax)
+  80f27d: 4c 89 63 08                  	movq	%r12, 0x8(%rbx)
+  80f281: 4c 8b 7c 24 08               	movq	0x8(%rsp), %r15
+  80f286: 41 0f b6 04 24               	movzbl	(%r12), %eax
+  80f28b: 49 ff c4                     	incq	%r12
+  80f28e: 42 80 3c 28 00               	cmpb	$0x0, (%rax,%r13)
+  80f293: 75 f1                        	jne	0x80f286 <duk__json_dec_object+0x686>
+  80f295: 4c 89 63 08                  	movq	%r12, 0x8(%rbx)
+  80f299: 41 80 7c 24 ff 3a            	cmpb	$0x3a, -0x1(%r12)
+  80f29f: 4c 8b 64 24 10               	movq	0x10(%rsp), %r12
+  80f2a4: 0f 85 00 03 00 00            	jne	0x80f5aa <duk__json_dec_object+0x9aa>
+  80f2aa: 48 89 df                     	movq	%rbx, %rdi
+  80f2ad: e8 98 ee ff ff               	callq	0x80e14a <duk__json_dec_value>
+  80f2b2: 4c 89 ff                     	movq	%r15, %rdi
+  80f2b5: be fd ff ff ff               	movl	$0xfffffffd, %esi       # imm = 0xFFFFFFFD
+  80f2ba: ba 07 00 00 00               	movl	$0x7, %edx
+  80f2bf: e8 7c a7 ff ff               	callq	0x809a40 <duk_xdef_prop>
+  80f2c4: 41 ff c4                     	incl	%r12d
+  80f2c7: e9 93 f9 ff ff               	jmp	0x80ec5f <duk__json_dec_object+0x5f>
+  80f2cc: 31 ff                        	xorl	%edi, %edi
+  80f2ce: 45 31 c0                     	xorl	%r8d, %r8d
+  80f2d1: 31 c9                        	xorl	%ecx, %ecx
+  80f2d3: 45 31 c9                     	xorl	%r9d, %r9d
+  80f2d6: 83 f9 03                     	cmpl	$0x3, %ecx
+  80f2d9: 7e 2f                        	jle	0x80f30a <duk__json_dec_object+0x70a>
+  80f2db: 41 89 cb                     	movl	%ecx, %r11d
+  80f2de: 41 8d 43 fc                  	leal	-0x4(%r11), %eax
+  80f2e2: 41 89 fa                     	movl	%edi, %r10d
+  80f2e5: 89 c1                        	movl	%eax, %ecx
+  80f2e7: 41 d3 ea                     	shrl	%cl, %r10d
+  80f2ea: 41 83 e2 0f                  	andl	$0xf, %r10d
+  80f2ee: 41 83 fa 0f                  	cmpl	$0xf, %r10d
+  80f2f2: 74 2e                        	je	0x80f322 <duk__json_dec_object+0x722>
+  80f2f4: 45 85 d2                     	testl	%r10d, %r10d
+  80f2f7: 75 75                        	jne	0x80f36e <duk__json_dec_object+0x76e>
+  80f2f9: e9 ac 02 00 00               	jmp	0x80f5aa <duk__json_dec_object+0x9aa>
+  80f2fe: 44 8d 59 08                  	leal	0x8(%rcx), %r11d
+  80f302: 83 f9 fc                     	cmpl	$-0x4, %ecx
+  80f305: 44 89 d9                     	movl	%r11d, %ecx
+  80f308: 7d d4                        	jge	0x80f2de <duk__json_dec_object+0x6de>
+  80f30a: c1 e7 08                     	shll	$0x8, %edi
+  80f30d: 49 81 f8 5b 04 00 00         	cmpq	$0x45b, %r8             # imm = 0x45B
+  80f314: 77 e8                        	ja	0x80f2fe <duk__json_dec_object+0x6fe>
+  80f316: 43 0f b6 04 06               	movzbl	(%r14,%r8), %eax
+  80f31b: 49 ff c0                     	incq	%r8
+  80f31e: 09 c7                        	orl	%eax, %edi
+  80f320: eb dc                        	jmp	0x80f2fe <duk__json_dec_object+0x6fe>
+  80f322: 41 83 fb 0b                  	cmpl	$0xb, %r11d
+  80f326: 77 26                        	ja	0x80f34e <duk__json_dec_object+0x74e>
+  80f328: 41 83 c3 f4                  	addl	$-0xc, %r11d
+  80f32c: 44 89 d8                     	movl	%r11d, %eax
+  80f32f: eb 05                        	jmp	0x80f336 <duk__json_dec_object+0x736>
+  80f331: 83 c0 08                     	addl	$0x8, %eax
+  80f334: 79 1f                        	jns	0x80f355 <duk__json_dec_object+0x755>
+  80f336: c1 e7 08                     	shll	$0x8, %edi
+  80f339: 49 81 f8 5b 04 00 00         	cmpq	$0x45b, %r8             # imm = 0x45B
+  80f340: 77 ef                        	ja	0x80f331 <duk__json_dec_object+0x731>
+  80f342: 43 0f b6 0c 06               	movzbl	(%r14,%r8), %ecx
+  80f347: 49 ff c0                     	incq	%r8
+  80f34a: 09 cf                        	orl	%ecx, %edi
+  80f34c: eb e3                        	jmp	0x80f331 <duk__json_dec_object+0x731>
+  80f34e: 41 83 c3 f4                  	addl	$-0xc, %r11d
+  80f352: 44 89 d8                     	movl	%r11d, %eax
+  80f355: 41 89 fa                     	movl	%edi, %r10d
+  80f358: 89 c1                        	movl	%eax, %ecx
+  80f35a: 41 d3 ea                     	shrl	%cl, %r10d
+  80f35d: 45 0f b6 d2                  	movzbl	%r10b, %r10d
+  80f361: 41 81 fa fd 00 00 00         	cmpl	$0xfd, %r10d
+  80f368: 77 62                        	ja	0x80f3cc <duk__json_dec_object+0x7cc>
+  80f36a: 41 83 c2 0f                  	addl	$0xf, %r10d
+  80f36e: 83 f8 03                     	cmpl	$0x3, %eax
+  80f371: 77 19                        	ja	0x80f38c <duk__json_dec_object+0x78c>
+  80f373: c1 e7 08                     	shll	$0x8, %edi
+  80f376: 49 81 f8 5b 04 00 00         	cmpq	$0x45b, %r8             # imm = 0x45B
+  80f37d: 77 0a                        	ja	0x80f389 <duk__json_dec_object+0x789>
+  80f37f: 43 0f b6 0c 06               	movzbl	(%r14,%r8), %ecx
+  80f384: 49 ff c0                     	incq	%r8
+  80f387: 09 cf                        	orl	%ecx, %edi
+  80f389: 83 c8 08                     	orl	$0x8, %eax
+  80f38c: 8d 48 fc                     	leal	-0x4(%rax), %ecx
+  80f38f: 41 89 fb                     	movl	%edi, %r11d
+  80f392: 41 d3 eb                     	shrl	%cl, %r11d
+  80f395: 41 83 e3 0f                  	andl	$0xf, %r11d
+  80f399: 41 83 fb 0f                  	cmpl	$0xf, %r11d
+  80f39d: 0f 85 68 01 00 00            	jne	0x80f50b <duk__json_dec_object+0x90b>
+  80f3a3: 83 f8 0b                     	cmpl	$0xb, %eax
+  80f3a6: 77 7e                        	ja	0x80f426 <duk__json_dec_object+0x826>
+  80f3a8: 83 c0 f4                     	addl	$-0xc, %eax
+  80f3ab: 89 c1                        	movl	%eax, %ecx
+  80f3ad: eb 05                        	jmp	0x80f3b4 <duk__json_dec_object+0x7b4>
+  80f3af: 83 c1 08                     	addl	$0x8, %ecx
+  80f3b2: 79 77                        	jns	0x80f42b <duk__json_dec_object+0x82b>
+  80f3b4: c1 e7 08                     	shll	$0x8, %edi
+  80f3b7: 49 81 f8 5b 04 00 00         	cmpq	$0x45b, %r8             # imm = 0x45B
+  80f3be: 77 ef                        	ja	0x80f3af <duk__json_dec_object+0x7af>
+  80f3c0: 43 0f b6 04 06               	movzbl	(%r14,%r8), %eax
+  80f3c5: 49 ff c0                     	incq	%r8
+  80f3c8: 09 c7                        	orl	%eax, %edi
+  80f3ca: eb e3                        	jmp	0x80f3af <duk__json_dec_object+0x7af>
+  80f3cc: 41 81 fa fe 00 00 00         	cmpl	$0xfe, %r10d
+  80f3d3: 0f 85 c0 00 00 00            	jne	0x80f499 <duk__json_dec_object+0x899>
+  80f3d9: 83 f8 0b                     	cmpl	$0xb, %eax
+  80f3dc: 76 30                        	jbe	0x80f40e <duk__json_dec_object+0x80e>
+  80f3de: 89 c1                        	movl	%eax, %ecx
+  80f3e0: 83 c1 f4                     	addl	$-0xc, %ecx
+  80f3e3: 41 89 fa                     	movl	%edi, %r10d
+  80f3e6: 41 d3 ea                     	shrl	%cl, %r10d
+  80f3e9: 41 81 e2 ff 0f 00 00         	andl	$0xfff, %r10d           # imm = 0xFFF
+  80f3f0: 41 81 c2 0d 01 00 00         	addl	$0x10d, %r10d           # imm = 0x10D
+  80f3f7: 89 c8                        	movl	%ecx, %eax
+  80f3f9: 83 f8 03                     	cmpl	$0x3, %eax
+  80f3fc: 0f 86 71 ff ff ff            	jbe	0x80f373 <duk__json_dec_object+0x773>
+  80f402: eb 88                        	jmp	0x80f38c <duk__json_dec_object+0x78c>
+  80f404: 8d 48 08                     	leal	0x8(%rax), %ecx
+  80f407: 83 f8 04                     	cmpl	$0x4, %eax
+  80f40a: 89 c8                        	movl	%ecx, %eax
+  80f40c: 7d d2                        	jge	0x80f3e0 <duk__json_dec_object+0x7e0>
+  80f40e: c1 e7 08                     	shll	$0x8, %edi
+  80f411: 49 81 f8 5b 04 00 00         	cmpq	$0x45b, %r8             # imm = 0x45B
+  80f418: 77 ea                        	ja	0x80f404 <duk__json_dec_object+0x804>
+  80f41a: 43 0f b6 0c 06               	movzbl	(%r14,%r8), %ecx
+  80f41f: 49 ff c0                     	incq	%r8
+  80f422: 09 cf                        	orl	%ecx, %edi
+  80f424: eb de                        	jmp	0x80f404 <duk__json_dec_object+0x804>
+  80f426: 83 c0 f4                     	addl	$-0xc, %eax
+  80f429: 89 c1                        	movl	%eax, %ecx
+  80f42b: 89 f8                        	movl	%edi, %eax
+  80f42d: d3 e8                        	shrl	%cl, %eax
+  80f42f: 44 0f b6 d8                  	movzbl	%al, %r11d
+  80f433: 41 81 fb fd 00 00 00         	cmpl	$0xfd, %r11d
+  80f43a: 77 09                        	ja	0x80f445 <duk__json_dec_object+0x845>
+  80f43c: 41 83 c3 0f                  	addl	$0xf, %r11d
+  80f440: e9 c6 00 00 00               	jmp	0x80f50b <duk__json_dec_object+0x90b>
+  80f445: 41 81 fb fe 00 00 00         	cmpl	$0xfe, %r11d
+  80f44c: 0f 85 97 00 00 00            	jne	0x80f4e9 <duk__json_dec_object+0x8e9>
+  80f452: 83 f9 0b                     	cmpl	$0xb, %ecx
+  80f455: 76 2a                        	jbe	0x80f481 <duk__json_dec_object+0x881>
+  80f457: 89 c8                        	movl	%ecx, %eax
+  80f459: 83 c0 f4                     	addl	$-0xc, %eax
+  80f45c: 41 89 fb                     	movl	%edi, %r11d
+  80f45f: 89 c1                        	movl	%eax, %ecx
+  80f461: 41 d3 eb                     	shrl	%cl, %r11d
+  80f464: 41 81 e3 ff 0f 00 00         	andl	$0xfff, %r11d           # imm = 0xFFF
+  80f46b: 41 81 c3 0d 01 00 00         	addl	$0x10d, %r11d           # imm = 0x10D
+  80f472: e9 92 00 00 00               	jmp	0x80f509 <duk__json_dec_object+0x909>
+  80f477: 8d 41 08                     	leal	0x8(%rcx), %eax
+  80f47a: 83 f9 04                     	cmpl	$0x4, %ecx
+  80f47d: 89 c1                        	movl	%eax, %ecx
+  80f47f: 7d d8                        	jge	0x80f459 <duk__json_dec_object+0x859>
+  80f481: c1 e7 08                     	shll	$0x8, %edi
+  80f484: 49 81 f8 5b 04 00 00         	cmpq	$0x45b, %r8             # imm = 0x45B
+  80f48b: 77 ea                        	ja	0x80f477 <duk__json_dec_object+0x877>
+  80f48d: 43 0f b6 04 06               	movzbl	(%r14,%r8), %eax
+  80f492: 49 ff c0                     	incq	%r8
+  80f495: 09 c7                        	orl	%eax, %edi
+  80f497: eb de                        	jmp	0x80f477 <duk__json_dec_object+0x877>
+  80f499: 83 f8 17                     	cmpl	$0x17, %eax
+  80f49c: 76 33                        	jbe	0x80f4d1 <duk__json_dec_object+0x8d1>
+  80f49e: 89 c1                        	movl	%eax, %ecx
+  80f4a0: 83 c1 e8                     	addl	$-0x18, %ecx
+  80f4a3: 41 89 fa                     	movl	%edi, %r10d
+  80f4a6: 41 d3 ea                     	shrl	%cl, %r10d
+  80f4a9: 41 81 e2 ff ff ff 00         	andl	$0xffffff, %r10d        # imm = 0xFFFFFF
+  80f4b0: 41 81 c2 0d 11 00 00         	addl	$0x110d, %r10d          # imm = 0x110D
+  80f4b7: 89 c8                        	movl	%ecx, %eax
+  80f4b9: 83 f8 03                     	cmpl	$0x3, %eax
+  80f4bc: 0f 86 b1 fe ff ff            	jbe	0x80f373 <duk__json_dec_object+0x773>
+  80f4c2: e9 c5 fe ff ff               	jmp	0x80f38c <duk__json_dec_object+0x78c>
+  80f4c7: 8d 48 08                     	leal	0x8(%rax), %ecx
+  80f4ca: 83 f8 10                     	cmpl	$0x10, %eax
+  80f4cd: 89 c8                        	movl	%ecx, %eax
+  80f4cf: 7d cf                        	jge	0x80f4a0 <duk__json_dec_object+0x8a0>
+  80f4d1: c1 e7 08                     	shll	$0x8, %edi
+  80f4d4: 49 81 f8 5b 04 00 00         	cmpq	$0x45b, %r8             # imm = 0x45B
+  80f4db: 77 ea                        	ja	0x80f4c7 <duk__json_dec_object+0x8c7>
+  80f4dd: 43 0f b6 0c 06               	movzbl	(%r14,%r8), %ecx
+  80f4e2: 49 ff c0                     	incq	%r8
+  80f4e5: 09 cf                        	orl	%ecx, %edi
+  80f4e7: eb de                        	jmp	0x80f4c7 <duk__json_dec_object+0x8c7>
+  80f4e9: 83 f9 17                     	cmpl	$0x17, %ecx
+  80f4ec: 76 47                        	jbe	0x80f535 <duk__json_dec_object+0x935>
+  80f4ee: 89 c8                        	movl	%ecx, %eax
+  80f4f0: 83 c0 e8                     	addl	$-0x18, %eax
+  80f4f3: 41 89 fb                     	movl	%edi, %r11d
+  80f4f6: 89 c1                        	movl	%eax, %ecx
+  80f4f8: 41 d3 eb                     	shrl	%cl, %r11d
+  80f4fb: 41 81 e3 ff ff ff 00         	andl	$0xffffff, %r11d        # imm = 0xFFFFFF
+  80f502: 41 81 c3 0d 11 00 00         	addl	$0x110d, %r11d          # imm = 0x110D
+  80f509: 89 c1                        	movl	%eax, %ecx
+  80f50b: 45 01 ca                     	addl	%r9d, %r10d
+  80f50e: 45 89 d9                     	movl	%r11d, %r9d
+  80f511: 45 01 d1                     	addl	%r10d, %r9d
+  80f514: 41 39 d2                     	cmpl	%edx, %r10d
+  80f517: 0f 8f b9 fd ff ff            	jg	0x80f2d6 <duk__json_dec_object+0x6d6>
+  80f51d: 41 39 d1                     	cmpl	%edx, %r9d
+  80f520: 0f 8c b0 fd ff ff            	jl	0x80f2d6 <duk__json_dec_object+0x6d6>
+  80f526: e9 cc f7 ff ff               	jmp	0x80ecf7 <duk__json_dec_object+0xf7>
+  80f52b: 8d 41 08                     	leal	0x8(%rcx), %eax
+  80f52e: 83 f9 10                     	cmpl	$0x10, %ecx
+  80f531: 89 c1                        	movl	%eax, %ecx
+  80f533: 7d bb                        	jge	0x80f4f0 <duk__json_dec_object+0x8f0>
+  80f535: c1 e7 08                     	shll	$0x8, %edi
+  80f538: 49 81 f8 5b 04 00 00         	cmpq	$0x45b, %r8             # imm = 0x45B
+  80f53f: 77 ea                        	ja	0x80f52b <duk__json_dec_object+0x92b>
+  80f541: 43 0f b6 04 06               	movzbl	(%r14,%r8), %eax
+  80f546: 49 ff c0                     	incq	%r8
+  80f549: 09 c7                        	orl	%eax, %edi
+  80f54b: eb de                        	jmp	0x80f52b <duk__json_dec_object+0x92b>
+  80f54d: ff 4b 34                     	decl	0x34(%rbx)
+  80f550: 48 83 c4 18                  	addq	$0x18, %rsp
+  80f554: 5b                           	popq	%rbx
+  80f555: 41 5c                        	popq	%r12
+  80f557: 41 5d                        	popq	%r13
+  80f559: 41 5e                        	popq	%r14
+  80f55b: 41 5f                        	popq	%r15
+  80f55d: 5d                           	popq	%rbp
+  80f55e: c3                           	retq
+  80f55f: 48 8d 35 6b 7c c6 ff         	leaq	-0x398395(%rip), %rsi   # 0x4771d1 <.L.str.20>
+  80f566: 48 8d 0d ee 7c c6 ff         	leaq	-0x398312(%rip), %rcx   # 0x47725b <.L.str.36>
+  80f56d: 4c 89 ff                     	movq	%r15, %rdi
+  80f570: ba 65 11 00 00               	movl	$0x1165, %edx           # imm = 0x1165
+  80f575: e8 b6 85 bf ff               	callq	0x407b30 <duk_err_range>
+  80f57a: 4c 89 ff                     	movq	%r15, %rdi
+  80f57d: be 58 11 00 00               	movl	$0x1158, %esi           # imm = 0x1158
+  80f582: e8 f9 38 c0 ff               	callq	0x412e80 <duk_err_range_push_beyond>
+  80f587: 48 8d 35 d3 85 c6 ff         	leaq	-0x397a2d(%rip), %rsi   # 0x477b61 <.L.str.173>
+  80f58e: 4c 89 ff                     	movq	%r15, %rdi
+  80f591: ba 35 03 00 00               	movl	$0x335, %edx            # imm = 0x335
+  80f596: e8 65 90 c0 ff               	callq	0x418600 <duk_err_error_alloc_failed>
+  80f59b: 49 39 4f 60                  	cmpq	%rcx, 0x60(%r15)
+  80f59f: 72 2c                        	jb	0x80f5cd <duk__json_dec_object+0x9cd>
+  80f5a1: 49 89 4f 58                  	movq	%rcx, 0x58(%r15)
+  80f5a5: e9 7f f6 ff ff               	jmp	0x80ec29 <duk__json_dec_object+0x29>
+  80f5aa: 48 89 df                     	movq	%rbx, %rdi
+  80f5ad: e8 0e 4e c3 ff               	callq	0x4443c0 <duk__json_dec_syntax_error>
+  80f5b2: 48 8d 35 d4 84 c6 ff         	leaq	-0x397b2c(%rip), %rsi   # 0x477a8d <.L.str.157>
+  80f5b9: 48 8d 0d a4 84 c6 ff         	leaq	-0x397b5c(%rip), %rcx   # 0x477a64 <.L.str.154>
+  80f5c0: 4c 89 ff                     	movq	%r15, %rdi
+  80f5c3: ba cf 02 00 00               	movl	$0x2cf, %edx            # imm = 0x2CF
+  80f5c8: e8 63 85 bf ff               	callq	0x407b30 <duk_err_range>
+  80f5cd: 49 8b 4f 50                  	movq	0x50(%r15), %rcx
+  80f5d1: 48 f7 d9                     	negq	%rcx
+  80f5d4: 48 8d 34 08                  	leaq	(%rax,%rcx), %rsi
+  80f5d8: 48 81 c6 00 04 00 00         	addq	$0x400, %rsi            # imm = 0x400
+  80f5df: 4c 89 ff                     	movq	%r15, %rdi
+  80f5e2: ba 01 00 00 00               	movl	$0x1, %edx
+  80f5e7: e8 da e7 ff ff               	callq	0x80ddc6 <duk__valstack_grow>
+  80f5ec: e9 38 f6 ff ff               	jmp	0x80ec29 <duk__json_dec_object+0x29>
+  80f5f1: 90                           	nop
+  80f5f2: 66 66 66 66 66 2e 0f 1f 84 00 00 00 00 00    	nopw	%cs:(%rax,%rax)

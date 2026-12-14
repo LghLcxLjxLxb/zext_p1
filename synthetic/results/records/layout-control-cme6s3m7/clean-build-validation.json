@@ -1,0 +1,32 @@
+{
+  "clean_build_off_on_hashes_match": true,
+  "pad_hash_matches": true,
+  "instruction_maps": {
+    "off_equals_pad": true,
+    "on_equals_off": false
+  },
+  "rounds": 24,
+  "wins": {
+    "off_over_pad": 23,
+    "off_over_on": 24,
+    "pad_over_on": 24
+  },
+  "median_ratios": {
+    "off_over_pad": 1.1766225816533527,
+    "off_over_on": 1.8919054716790158,
+    "pad_over_on": 1.6103207073819852
+  },
+  "paired_time_reduction_percent": {
+    "off_over_pad": 15.010980105886473,
+    "off_over_on": 47.14323654275778,
+    "pad_over_on": 37.90056878633994
+  },
+  "order_counts": {
+    "off/pad/on": 4,
+    "off/on/pad": 4,
+    "pad/off/on": 4,
+    "pad/on/off": 4,
+    "on/off/pad": 4,
+    "on/pad/off": 4
+  }
+}

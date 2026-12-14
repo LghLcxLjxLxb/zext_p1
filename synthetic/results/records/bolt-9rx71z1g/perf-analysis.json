@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "off": {
+      "cycles": 4495911588,
+      "instructions": 18013815469,
+      "branches": 1002291939,
+      "branch-misses": 30658
+    },
+    "on": {
+      "cycles": 2365725681,
+      "instructions": 10008675124,
+      "branches": 1001466726,
+      "branch-misses": 23151
+    }
+  },
+  "instruction_difference": 8005140345,
+  "expected_kernel_instruction_difference": 8000000000,
+  "instruction_reduction_percent": 44.438893907712426,
+  "cycle_reduction_percent": 47.38051150039653,
+  "cycle_ratio": 1.9004365654514785,
+  "observed_loop_instructions": {
+    "off": 18,
+    "on": 10
+  },
+  "loop_bytes": {
+    "off": 53,
+    "on": 33
+  },
+  "interpretation": "Dynamic instruction decrease agrees with eight deletions per iteration; full-process unqualified counters include overhead. Cycle causality not fully isolated from layout or microarchitecture."
+}

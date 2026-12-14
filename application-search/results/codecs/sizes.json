@@ -1,0 +1,114 @@
+{
+  "all": {
+    "off": {
+      "elf": 17726384,
+      "text": 809677,
+      "symbols": {
+        "ZSTD_DUBT_findBestMatch": {
+          "address": "0000000001434c4c",
+          "bytes": 5189
+        },
+        "ZSTD_updateDUBT.isra.0": {
+          "address": "000000000141fe80",
+          "bytes": 245
+        }
+      },
+      "sha256": "8878457a45789c1f21e28d86a68bb7e282928551b8d5867b31569206f8243758"
+    },
+    "on": {
+      "elf": 17726128,
+      "text": 809421,
+      "symbols": {
+        "ZSTD_DUBT_findBestMatch": {
+          "address": "0000000001434c4c",
+          "bytes": 5177
+        },
+        "ZSTD_updateDUBT.isra.0": {
+          "address": "000000000141fe80",
+          "bytes": 243
+        }
+      },
+      "sha256": "11327a794ac31d0552de9776c0b1f08712cd8beb1697bf4aaa170928fabeec1b"
+    }
+  },
+  "focus": {
+    "off": {
+      "elf": 16878928,
+      "text": 5445,
+      "symbols": {
+        "ZSTD_DUBT_findBestMatch": {
+          "address": "0000000001400100",
+          "bytes": 5189
+        },
+        "ZSTD_updateDUBT.isra.0": {
+          "address": "0000000001400000",
+          "bytes": 245
+        }
+      },
+      "sha256": "a3646660d861e870d495f606346c1b1dd6f4e0339c361bf74c1e1640c32d65fc"
+    },
+    "on": {
+      "elf": 16878912,
+      "text": 5433,
+      "symbols": {
+        "ZSTD_DUBT_findBestMatch": {
+          "address": "0000000001400100",
+          "bytes": 5177
+        },
+        "ZSTD_updateDUBT.isra.0": {
+          "address": "0000000001400000",
+          "bytes": 243
+        }
+      },
+      "sha256": "6db6721ca491910e4c196eb8de8372e30f1abe8ad4b7838051827fe309ef4911"
+    }
+  },
+  "duktape": {
+    "off": {
+      "elf": 4459696,
+      "text": 124139,
+      "symbols": {
+        "duk_require_tval": {
+          "address": "0000000000800780",
+          "bytes": 51
+        }
+      },
+      "sha256": "08dfdc4902eff3816abea42ba80ed05087e815b7eb7139e292c977994e67f472"
+    },
+    "on": {
+      "elf": 4459632,
+      "text": 124075,
+      "symbols": {
+        "duk_require_tval": {
+          "address": "0000000000800780",
+          "bytes": 49
+        }
+      },
+      "sha256": "8412736ca43eecd0cbe8190c68f860f06c08e795b08cd6a680784986ddce56cf"
+    }
+  },
+  "synthetic": {
+    "off": {
+      "elf": 4199344,
+      "text": 98,
+      "symbols": {
+        "kernel": {
+          "address": "0000000000800000",
+          "bytes": 98
+        }
+      },
+      "sha256": "13732788c29787aebc760f77f335114b7eccc1dbde954ab7644c7266d058a371"
+    },
+    "on": {
+      "elf": 4199312,
+      "text": 78,
+      "symbols": {
+        "kernel": {
+          "address": "0000000000800000",
+          "bytes": 78
+        }
+      },
+      "sha256": "b414c8d4d8754d9b1d13e49c764398443d1ded1534143ff2561926de9a55fbcb"
+    }
+  }
+}

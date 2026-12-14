@@ -1,0 +1,410 @@
+[
+  {
+    "on": {
+      "seconds": 0.1506962887942791,
+      "instructions": 654610434,
+      "cycles": 368231474
+    },
+    "aa": {
+      "seconds": 0.13438346236944199,
+      "instructions": 661946790,
+      "cycles": 370401075
+    },
+    "off": {
+      "seconds": 0.13772867247462273,
+      "instructions": 661946791,
+      "cycles": 379856923
+    }
+  },
+  {
+    "on": {
+      "seconds": 0.13599229231476784,
+      "instructions": 654610445,
+      "cycles": 375382054
+    },
+    "off": {
+      "seconds": 0.13611702993512154,
+      "instructions": 661946789,
+      "cycles": 373826526
+    },
+    "aa": {
+      "seconds": 0.13463298976421356,
+      "instructions": 661946785,
+      "cycles": 371328941
+    }
+  },
+  {
+    "off": {
+      "seconds": 0.1363006755709648,
+      "instructions": 661946791,
+      "cycles": 375948224
+    },
+    "aa": {
+      "seconds": 0.13296745717525482,
+      "instructions": 661946786,
+      "cycles": 368796275
+    },
+    "on": {
+      "seconds": 0.1350398026406765,
+      "instructions": 654610437,
+      "cycles": 372498568
+    }
+  },
+  {
+    "off": {
+      "seconds": 0.13199712708592415,
+      "instructions": 661946785,
+      "cycles": 362431863
+    },
+    "on": {
+      "seconds": 0.13551288843154907,
+      "instructions": 654610447,
+      "cycles": 373774568
+    },
+    "aa": {
+      "seconds": 0.14410388842225075,
+      "instructions": 661946798,
+      "cycles": 400318543
+    }
+  },
+  {
+    "aa": {
+      "seconds": 0.14608394727110863,
+      "instructions": 661946799,
+      "cycles": 406378247
+    },
+    "on": {
+      "seconds": 0.14295119047164917,
+      "instructions": 654610446,
+      "cycles": 397778927
+    },
+    "off": {
+      "seconds": 0.13711358606815338,
+      "instructions": 661946790,
+      "cycles": 381989906
+    }
+  },
+  {
+    "off": {
+      "seconds": 0.13470957800745964,
+      "instructions": 661946787,
+      "cycles": 372604111
+    },
+    "aa": {
+      "seconds": 0.13615018874406815,
+      "instructions": 661946789,
+      "cycles": 376427719
+    },
+    "on": {
+      "seconds": 0.13344881683588028,
+      "instructions": 654610435,
+      "cycles": 366448170
+    }
+  },
+  {
+    "aa": {
+      "seconds": 0.12992388382554054,
+      "instructions": 661946786,
+      "cycles": 357902562
+    },
+    "on": {
+      "seconds": 0.13186180964112282,
+      "instructions": 654610434,
+      "cycles": 359499956
+    },
+    "off": {
+      "seconds": 0.13143203407526016,
+      "instructions": 661946782,
+      "cycles": 361440987
+    }
+  },
+  {
+    "aa": {
+      "seconds": 0.139220729470253,
+      "instructions": 661946789,
+      "cycles": 380627758
+    },
+    "off": {
+      "seconds": 0.1524987407028675,
+      "instructions": 661946804,
+      "cycles": 428416702
+    },
+    "on": {
+      "seconds": 0.1362423375248909,
+      "instructions": 654610438,
+      "cycles": 376592409
+    }
+  },
+  {
+    "aa": {
+      "seconds": 0.1365615613758564,
+      "instructions": 661946786,
+      "cycles": 376017865
+    },
+    "on": {
+      "seconds": 0.13924451544880867,
+      "instructions": 654610454,
+      "cycles": 384108346
+    },
+    "off": {
+      "seconds": 0.13810176402330399,
+      "instructions": 661946790,
+      "cycles": 381411652
+    }
+  },
+  {
+    "aa": {
+      "seconds": 0.13640214875340462,
+      "instructions": 661946788,
+      "cycles": 376649780
+    },
+    "off": {
+      "seconds": 0.1429760903120041,
+      "instructions": 661946799,
+      "cycles": 398962788
+    },
+    "on": {
+      "seconds": 0.1471193991601467,
+      "instructions": 654610443,
+      "cycles": 393337074
+    }
+  },
+  {
+    "off": {
+      "seconds": 0.1401008851826191,
+      "instructions": 661946790,
+      "cycles": 386461040
+    },
+    "aa": {
+      "seconds": 0.13908669352531433,
+      "instructions": 661946789,
+      "cycles": 381239668
+    },
+    "on": {
+      "seconds": 0.1374492049217224,
+      "instructions": 654610447,
+      "cycles": 379087394
+    }
+  },
+  {
+    "off": {
+      "seconds": 0.1408974453806877,
+      "instructions": 661946792,
+      "cycles": 389948017
+    },
+    "on": {
+      "seconds": 0.1373841054737568,
+      "instructions": 654610438,
+      "cycles": 379076990
+    },
+    "aa": {
+      "seconds": 0.13868317008018494,
+      "instructions": 661946794,
+      "cycles": 382904683
+    }
+  },
+  {
+    "on": {
+      "seconds": 0.1358124203979969,
+      "instructions": 654610438,
+      "cycles": 378517002
+    },
+    "aa": {
+      "seconds": 0.1364833004772663,
+      "instructions": 661946787,
+      "cycles": 375569845
+    },
+    "off": {
+      "seconds": 0.13571437448263168,
+      "instructions": 661946785,
+      "cycles": 371430661
+    }
+  },
+  {
+    "on": {
+      "seconds": 0.138620775192976,
+      "instructions": 654610451,
+      "cycles": 380532126
+    },
+    "off": {
+      "seconds": 0.1355801858007908,
+      "instructions": 661946788,
+      "cycles": 369819744
+    },
+    "aa": {
+      "seconds": 0.13799897581338882,
+      "instructions": 661946790,
+      "cycles": 385113818
+    }
+  },
+  {
+    "on": {
+      "seconds": 0.1349768489599228,
+      "instructions": 654610435,
+      "cycles": 371429742
+    },
+    "aa": {
+      "seconds": 0.13339633494615555,
+      "instructions": 661946786,
+      "cycles": 368737665
+    },
+    "off": {
+      "seconds": 0.13372420519590378,
+      "instructions": 661946785,
+      "cycles": 368278691
+    }
+  },
+  {
+    "on": {
+      "seconds": 0.1397733986377716,
+      "instructions": 654610443,
+      "cycles": 388419691
+    },
+    "off": {
+      "seconds": 0.13872339203953743,
+      "instructions": 661946789,
+      "cycles": 384570637
+    },
+    "aa": {
+      "seconds": 0.1407787725329399,
+      "instructions": 661946794,
+      "cycles": 388591943
+    }
+  },
+  {
+    "aa": {
+      "seconds": 0.138801708817482,
+      "instructions": 661946791,
+      "cycles": 384467560
+    },
+    "off": {
+      "seconds": 0.14290501922369003,
+      "instructions": 661946794,
+      "cycles": 397674254
+    },
+    "on": {
+      "seconds": 0.14125316962599754,
+      "instructions": 654610443,
+      "cycles": 389333322
+    }
+  },
+  {
+    "off": {
+      "seconds": 0.13908575847744942,
+      "instructions": 661946788,
+      "cycles": 383591574
+    },
+    "on": {
+      "seconds": 0.1376592218875885,
+      "instructions": 654610439,
+      "cycles": 380133956
+    },
+    "aa": {
+      "seconds": 0.14254018291831017,
+      "instructions": 661946792,
+      "cycles": 391535300
+    }
+  },
+  {
+    "aa": {
+      "seconds": 0.14007334411144257,
+      "instructions": 661946803,
+      "cycles": 386055328
+    },
+    "off": {
+      "seconds": 0.13861601799726486,
+      "instructions": 661946789,
+      "cycles": 383618690
+    },
+    "on": {
+      "seconds": 0.13883844017982483,
+      "instructions": 654610439,
+      "cycles": 380496485
+    }
+  },
+  {
+    "off": {
+      "seconds": 0.13678466901183128,
+      "instructions": 661946795,
+      "cycles": 376147222
+    },
+    "on": {
+      "seconds": 0.1349623128771782,
+      "instructions": 654610435,
+      "cycles": 372257408
+    },
+    "aa": {
+      "seconds": 0.13315831869840622,
+      "instructions": 661946784,
+      "cycles": 365767343
+    }
+  },
+  {
+    "off": {
+      "seconds": 0.13657497242093086,
+      "instructions": 661946788,
+      "cycles": 376295679
+    },
+    "aa": {
+      "seconds": 0.13528717681765556,
+      "instructions": 661946798,
+      "cycles": 372364609
+    },
+    "on": {
+      "seconds": 0.13105492666363716,
+      "instructions": 654610434,
+      "cycles": 359367422
+    }
+  },
+  {
+    "on": {
+      "seconds": 0.1337999477982521,
+      "instructions": 654610435,
+      "cycles": 368015428
+    },
+    "aa": {
+      "seconds": 0.15989744290709496,
+      "instructions": 661947347,
+      "cycles": 424693538
+    },
+    "off": {
+      "seconds": 0.13380031660199165,
+      "instructions": 661946787,
+      "cycles": 368268423
+    }
+  },
+  {
+    "aa": {
+      "seconds": 0.13390523567795753,
+      "instructions": 661946786,
+      "cycles": 368034574
+    },
+    "on": {
+      "seconds": 0.13355115056037903,
+      "instructions": 654610434,
+      "cycles": 367672603
+    },
+    "off": {
+      "seconds": 0.13997305929660797,
+      "instructions": 661946803,
+      "cycles": 390693932
+    }
+  },
+  {
+    "on": {
+      "seconds": 0.1334756836295128,
+      "instructions": 654610436,
+      "cycles": 365261675
+    },
+    "off": {
+      "seconds": 0.1360478773713112,
+      "instructions": 661946789,
+      "cycles": 378418386
+    },
+    "aa": {
+      "seconds": 0.13419650495052338,
+      "instructions": 661946787,
+      "cycles": 370279566
+    }
+  }
+]

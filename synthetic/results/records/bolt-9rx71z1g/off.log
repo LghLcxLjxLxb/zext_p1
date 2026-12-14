@@ -1,0 +1,12 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: 93c2450c8d49f4f76b6851dbe1b48154b2706392
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: enabling lite mode
+BOLT-INFO: pre-processing profile using branch profile reader
+BOLT-INFO: 1 out of 11 functions in the binary (9.1%) have non-empty execution profile
+BOLT-INFO: 8 functions with profile could not be optimized
+BOLT-INFO: profile for 1 objects was ignored
+BOLT-INFO: profile quality metrics for the hottest 1 functions (reporting top 5% values): function CFG discontinuity 0.00%; call graph flow conservation gap 100.00%; CFG flow conservation gap 0.00% (weighted) 0.00% (worst); exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+BOLT-INFO: setting _end to 0x800062

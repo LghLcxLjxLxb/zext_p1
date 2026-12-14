@@ -1,0 +1,12 @@
+# started on Thu Dec 10 19:21:46 2026
+
+
+ Performance counter stats for 'taskset -c 2 experiments/zext-study/bolt-9rx71z1g/off 1000000000' (5 runs):
+
+        4495911588      cycles                                                                  ( +-  0.36% )
+       18013815469      instructions                     #    4.01  insn per cycle              ( +-  0.00% )
+        1002291939      branches                                                                ( +-  0.00% )
+             30658      branch-misses                    #    0.00% of all branches             ( +-  3.68% )
+
+           1.36951 +- 0.00741 seconds time elapsed  ( +-  0.54% )
+

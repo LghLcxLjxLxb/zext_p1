@@ -1,0 +1,5 @@
+**/results
+**/__pycache__
+**/*.tar.gz
+application-search
+**/*.md
